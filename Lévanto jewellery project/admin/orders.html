@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orders | Lévanto Timepieces</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --dark: #0a0a0a;
+      --dark-gray: #1a1a1a;
+      --gray: #777;
+      --light: #f8f8f8;
+      --card-bg: #222;
+      --card-shadow: rgba(212, 175, 55, 0.3);
+      --toast-bg: var(--gold);
+      --toast-color: var(--dark);
+    }
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--dark);
+      color: var(--light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    /* Admin Header */
+    header {
+      background: var(--dark-gray);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      user-select: none;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background-color 0.3s, color 0.3s;
+      color: var(--light);
+      white-space: nowrap;
+    }
+    nav a:hover,
+    nav a.active {
+      background: var(--gold);
+      color: var(--dark);
+      text-decoration: none;
+    }
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-around;
+      width: 2rem;
+      height: 2rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1200;
+    }
+    .menu-toggle span {
+      width: 2rem;
+      height: 0.25rem;
+      background: var(--light);
+      border-radius: 10px;
+      transition: all 0.3s linear;
+      position: relative;
+      transform-origin: 1px;
+    }
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg);
+    }
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg);
+    }
+    /* Main Content Area */
+    .main-content {
+      padding: 2rem 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    /* Page Header */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin: 0;
+    }
+    /* Orders Table */
+    .orders-table-container {
+      background: var(--card-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 15px var(--card-shadow);
+      margin-bottom: 3rem;
+    }
+    .table {
+      margin-bottom: 0;
+      color: var(--light);
+    }
+    .table thead th {
+      background: var(--dark-gray);
+      color: var(--gold);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-weight: 600;
+      padding: 1rem;
+    }
+    .table tbody td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      vertical-align: middle;
+    }
+    .table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .table tbody tr:hover {
+      background: rgba(255,255,255,0.05);
+    }
+    .status-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .status-pending {
+      background: rgba(255, 193, 7, 0.2);
+      color: #ffc107;
+    }
+    .status-processing {
+      background: rgba(0, 123, 255, 0.2);
+      color: #007bff;
+    }
+    .status-shipped {
+      background: rgba(23, 162, 184, 0.2);
+      color: #17a2b8;
+    }
+    .status-delivered {
+      background: rgba(40, 167, 69, 0.2);
+      color: #28a745;
+    }
+    .status-cancelled {
+      background: rgba(220, 53, 69, 0.2);
+      color: #dc3545;
+    }
+    .btn-action {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.8rem;
+      border: none;
+      border-radius: 4px;
+      background: var(--dark-gray);
+      color: var(--light);
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-right: 0.25rem;
+    }
+    .btn-action:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+    .btn-action.view:hover {
+      background: #17a2b8;
+      color: white;
+    }
+    .btn-action.edit:hover {
+      background: #007bff;
+      color: white;
+    }
+    .btn-action.delete:hover {
+      background: #dc3545;
+      color: white;
+    }
+    /* Order Details Modal */
+    .order-items {
+      list-style: none;
+      padding-left: 0;
+    }
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .order-item:last-child {
+      border-bottom: none;
+    }
+    .order-total {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-top: 1rem;
+      text-align: right;
+    }
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10000;
+    }
+    .toast-custom {
+      background: var(--toast-bg);
+      color: var(--toast-color);
+      border: none;
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-content {
+        padding: 1.5rem 1.5rem;
+      }
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .table-responsive {
+        font-size: 0.85rem;
+      }
+      nav {
+        display: none; /* Mobile nav handled by menu toggle */
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      nav.active {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 60px;
+        right: 0;
+        background: var(--dark-gray);
+        width: 70%;
+        height: calc(100vh - 60px);
+        padding: 1rem 2rem;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.7);
+        z-index: 1200;
+      }
+      nav a {
+        padding: 1rem 0;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" tabindex="0">Lévanto Admin</div>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="adminNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="adminNav" role="navigation" aria-label="Admin Navigation">
+      <a href="dashboard.html" class="nav-link-custom">Dashboard</a>
+      <a href="products.html" class="nav-link-custom">Products</a>
+      <a href="orders.html" class="nav-link-custom active" aria-current="page">Orders</a>
+      <a href="customers.html" class="nav-link-custom">Customers</a>
+      <a href="inventory.html" class="nav-link-custom">Inventory</a>
+      <a href="payments.html" class="nav-link-custom">Payments</a>
+      <a href="promotions.html" class="nav-link-custom">Promotions</a>
+      <a href="content.html" class="nav-link-custom">Content</a>
+      <a href="reports.html" class="nav-link-custom">Reports</a>
+      <a href="users.html" class="nav-link-custom">Users</a>
+      <a href="settings.html" class="nav-link-custom">Settings</a>
+      <a href="../user_site_home.html" target="_blank" class="nav-link-custom">View Live Site</a>
+    </nav>
+  </header>
+
+  <div class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">Orders</h1>
+    </div>
+
+    <div class="orders-table-container">
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Date</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody">
+            <!-- Orders will be loaded here by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Details Modal -->
+  <div class="modal fade" id="orderDetailsModal" tabindex="-1" aria-labelledby="orderDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="orderDetailsModalLabel">Order Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="orderDetailsContent">
+            <!-- Order details will be loaded here by JS -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Order Modal -->
+  <div class="modal fade" id="editOrderModal" tabindex="-1" aria-labelledby="editOrderModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="editOrderModalLabel">Edit Order Status</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="editOrderForm">
+            <input type="hidden" id="editOrderId">
+            <div class="mb-3">
+              <label for="editOrderStatus" class="form-label">Status</label>
+              <select class="form-select" id="editOrderStatus">
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveOrderBtn">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-white bg-success border-0 toast-custom" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          <!-- Toast message will be inserted here -->
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // --- Global Data & Utility Functions ---
+    let orders = JSON.parse(localStorage.getItem('adminOrders')) || [
+      { id: 'ORD001', customer: 'Alice Smith', date: '2023-10-26', total: 1650.00, status: 'Pending', items: [{productId: 1, name: "Classic Chronograph", qty: 1, price: 450}, {productId: 2, name: "Diamond Stud Earrings", qty: 1, price: 1200}] },
+      { id: 'ORD002', customer: 'Bob Johnson', date: '2023-10-25', total: 600.00, status: 'Shipped', items: [{productId: 3, name: "Sport Dive Watch", qty: 1, price: 600}] },
+      { id: 'ORD003', customer: 'Charlie Brown', date: '2023-10-24', total: 850.00, status: 'Delivered', items: [{productId: 4, name: "Gold Chain Necklace", qty: 1, price: 850}] },
+      { id: 'ORD004', customer: 'Diana Prince', date: '2023-10-23', total: 450.00, status: 'Pending', items: [{productId: 1, name: "Classic Chronograph", qty: 1, price: 450}] },
+      { id: 'ORD005', customer: 'Eve Adams', date: '2023-10-22', total: 950.00, status: 'Processing', items: [{productId: 8, name: "Pearl Necklace", qty: 1, price: 950}] },
+    ];
+
+    function saveOrders() {
+      localStorage.setItem('adminOrders', JSON.stringify(orders));
+    }
+
+    function showToast(message, type = 'success') {
+      const toastLiveExample = document.getElementById('liveToast');
+      const toastBody = toastLiveExample.querySelector('.toast-body');
+      toastBody.textContent = message;
+
+      toastLiveExample.classList.remove('bg-success', 'bg-danger', 'bg-info');
+      if (type === 'success') toastLiveExample.classList.add('bg-success');
+      else if (type === 'error') toastLiveExample.classList.add('bg-danger');
+      else if (type === 'info') toastLiveExample.classList.add('bg-info');
+
+      const toast = new bootstrap.Toast(toastLiveExample);
+      toast.show();
+    }
+
+    // --- Navigation Logic ---
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.querySelector('.menu-toggle');
+      const adminNav = document.getElementById('adminNav');
+
+      menuToggle.addEventListener('click', () => {
+        adminNav.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', adminNav.classList.contains('active'));
+      });
+
+      // Highlight active nav link
+      const currentPath = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.nav-link-custom');
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPath) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Initial render of orders
+      renderOrders();
+
+      // Save order button
+      document.getElementById('saveOrderBtn').addEventListener('click', saveOrder);
+    });
+
+    // --- Orders Logic ---
+    function renderOrders() {
+      const ordersTableBody = document.getElementById('ordersTableBody');
+      ordersTableBody.innerHTML = '';
+
+      if (orders.length === 0) {
+        ordersTableBody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-5">No orders found.</td></tr>';
+        return;
+      }
+
+      orders.forEach(order => {
+        const statusClass = `status-${order.status.toLowerCase()}`;
+        
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${order.id}</td>
+          <td>${order.customer}</td>
+          <td>${order.date}</td>
+          <td>$${order.total.toFixed(2)}</td>
+          <td><span class="status-badge ${statusClass}">${order.status}</span></td>
+          <td>
+            <button class="btn-action view" onclick="viewOrderDetails('${order.id}')">
+              <i class="fas fa-eye"></i> View
+            </button>
+            <button class="btn-action edit" onclick="editOrder('${order.id}')">
+              <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="btn-action delete" onclick="deleteOrder('${order.id}')">
+              <i class="fas fa-trash"></i> Delete
+            </button>
+          </td>
+        `;
+        ordersTableBody.appendChild(row);
+      });
+    }
+
+    function viewOrderDetails(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+
+      const orderDetailsContent = document.getElementById('orderDetailsContent');
+      let itemsHtml = '';
+      
+      order.items.forEach(item => {
+        itemsHtml += `
+          <li class="order-item">
+            <span>${item.name}</span>
+            <span>${item.qty} x $${item.price.toFixed(2)}</span>
+            <span>$${(item.qty * item.price).toFixed(2)}</span>
+          </li>
+        `;
+      });
+
+      orderDetailsContent.innerHTML = `
+        <div class="mb-3">
+          <strong>Order ID:</strong> ${order.id}
+        </div>
+        <div class="mb-3">
+          <strong>Customer:</strong> ${order.customer}
+        </div>
+        <div class="mb-3">
+          <strong>Date:</strong> ${order.date}
+        </div>
+        <div class="mb-3">
+          <strong>Status:</strong> <span class="status-badge status-${order.status.toLowerCase()}">${order.status}</span>
+        </div>
+        <div class="mb-3">
+          <strong>Items:</strong>
+          <ul class="order-items mt-2">
+            ${itemsHtml}
+          </ul>
+        </div>
+        <div class="order-total">
+          Total: $${order.total.toFixed(2)}
+        </div>
+      `;
+
+      const modal = new bootstrap.Modal(document.getElementById('orderDetailsModal'));
+      modal.show();
+    }
+
+    function editOrder(orderId) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+
+      document.getElementById('editOrderId').value = order.id;
+      document.getElementById('editOrderStatus').value = order.status;
+
+      const modal = new bootstrap.Modal(document.getElementById('editOrderModal'));
+      modal.show();
+    }
+
+    function saveOrder() {
+      const orderId = document.getElementById('editOrderId').value;
+      const newStatus = document.getElementById('editOrderStatus').value;
+
+      const order = orders.find(o => o.id === orderId);
+      if (order) {
+        order.status = newStatus;
+        saveOrders();
+        renderOrders();
+        showToast('Order status updated successfully');
+        
+        const modal = bootstrap.Modal.getInstance(document.getElementById('editOrderModal'));
+        modal.hide();
+      }
+    }
+
+    function deleteOrder(orderId) {
+      if (confirm('Are you sure you want to delete this order? This action cannot be undone.')) {
+        orders = orders.filter(o => o.id !== orderId);
+        saveOrders();
+        renderOrders();
+        showToast('Order deleted successfully');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payments | Lévanto Timepieces</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --dark: #0a0a0a;
+      --dark-gray: #1a1a1a;
+      --gray: #777;
+      --light: #f8f8f8;
+      --card-bg: #222;
+      --card-shadow: rgba(212, 175, 55, 0.3);
+      --toast-bg: var(--gold);
+      --toast-color: var(--dark);
+    }
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--dark);
+      color: var(--light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    /* Admin Header */
+    header {
+      background: var(--dark-gray);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      user-select: none;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background-color 0.3s, color 0.3s;
+      color: var(--light);
+      white-space: nowrap;
+    }
+    nav a:hover,
+    nav a.active {
+      background: var(--gold);
+      color: var(--dark);
+      text-decoration: none;
+    }
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-around;
+      width: 2rem;
+      height: 2rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1200;
+    }
+    .menu-toggle span {
+      width: 2rem;
+      height: 0.25rem;
+      background: var(--light);
+      border-radius: 10px;
+      transition: all 0.3s linear;
+      position: relative;
+      transform-origin: 1px;
+    }
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg);
+    }
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg);
+    }
+    /* Main Content Area */
+    .main-content {
+      padding: 2rem 3rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    /* Page Header */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin: 0;
+    }
+    /* Payment Stats */
+    .payment-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 0 15px var(--card-shadow);
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .stat-label {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+    /* Payments Table */
+    .payments-table-container {
+      background: var(--card-bg);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 15px var(--card-shadow);
+      margin-bottom: 3rem;
+    }
+    .table {
+      margin-bottom: 0;
+      color: var(--light);
+    }
+    .table thead th {
+      background: var(--dark-gray);
+      color: var(--gold);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-weight: 600;
+      padding: 1rem;
+    }
+    .table tbody td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      vertical-align: middle;
+    }
+    .table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .table tbody tr:hover {
+      background: rgba(255,255,255,0.05);
+    }
+    .status-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .status-completed {
+      background: rgba(40, 167, 69, 0.2);
+      color: #28a745;
+    }
+    .status-pending {
+      background: rgba(255, 193, 7, 0.2);
+      color: #ffc107;
+    }
+    .status-failed {
+      background: rgba(220, 53, 69, 0.2);
+      color: #dc3545;
+    }
+    .status-refunded {
+      background: rgba(108, 117, 125, 0.2);
+      color: #6c757d;
+    }
+    .payment-method {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .payment-icon {
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+    .btn-action {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.8rem;
+      border: none;
+      border-radius: 4px;
+      background: var(--dark-gray);
+      color: var(--light);
+      cursor: pointer;
+      transition: background-color 0.3s;
+      margin-right: 0.25rem;
+    }
+    .btn-action:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+    .btn-action.view:hover {
+      background: #17a2b8;
+      color: white;
+    }
+    .btn-action.refund:hover {
+      background: #6c757d;
+      color: white;
+    }
+    /* Payment Details Modal */
+    .payment-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .payment-detail-item {
+      margin-bottom: 1rem;
+    }
+    .payment-detail-label {
+      font-weight: 600;
+      color: var(--gold);
+    }
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10000;
+    }
+    .toast-custom {
+      background: var(--toast-bg);
+      color: var(--toast-color);
+      border: none;
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-content {
+        padding: 1.5rem 1.5rem;
+      }
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .payment-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+      .table-responsive {
+        font-size: 0.85rem;
+      }
+      .payment-details-grid {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        display: none; /* Mobile nav handled by menu toggle */
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      nav.active {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 60px;
+        right: 0;
+        background: var(--dark-gray);
+        width: 70%;
+        height: calc(100vh - 60px);
+        padding: 1rem 2rem;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.7);
+        z-index: 1200;
+      }
+      nav a {
+        padding: 1rem 0;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" tabindex="0">Lévanto Admin</div>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="adminNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="adminNav" role="navigation" aria-label="Admin Navigation">
+      <a href="dashboard.html" class="nav-link-custom">Dashboard</a>
+      <a href="products.html" class="nav-link-custom">Products</a>
+      <a href="orders.html" class="nav-link-custom">Orders</a>
+      <a href="customers.html" class="nav-link-custom">Customers</a>
+      <a href="inventory.html" class="nav-link-custom">Inventory</a>
+      <a href="payments.html" class="nav-link-custom active" aria-current="page">Payments</a>
+      <a href="promotions.html" class="nav-link-custom">Promotions</a>
+      <a href="content.html" class="nav-link-custom">Content</a>
+      <a href="reports.html" class="nav-link-custom">Reports</a>
+      <a href="users.html" class="nav-link-custom">Users</a>
+      <a href="settings.html" class="nav-link-custom">Settings</a>
+      <a href="../user_site_home.html" target="_blank" class="nav-link-custom">View Live Site</a>
+    </nav>
+  </header>
+
+  <div class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">Payment Management</h1>
+    </div>
+
+    <div class="payment-stats">
+      <div class="stat-card">
+        <div class="stat-value" id="totalRevenue">$0</div>
+        <div class="stat-label">Total Revenue</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="pendingPayments">0</div>
+        <div class="stat-label">Pending Payments</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="successfulPayments">0</div>
+        <div class="stat-label">Successful Payments</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="refundedAmount">$0</div>
+        <div class="stat-label">Refunded Amount</div>
+      </div>
+    </div>
+
+    <div class="payments-table-container">
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+            <tr>
+              <th>Payment ID</th>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Amount</th>
+              <th>Method</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="paymentsTableBody">
+            <!-- Payments will be loaded here by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Details Modal -->
+  <div class="modal fade" id="paymentDetailsModal" tabindex="-1" aria-labelledby="paymentDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="paymentDetailsModalLabel">Payment Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="paymentDetailsContent">
+            <!-- Payment details will be loaded here by JS -->
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Refund Modal -->
+  <div class="modal fade" id="refundModal" tabindex="-1" aria-labelledby="refundModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="refundModalLabel">Process Refund</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="refundForm">
+            <input type="hidden" id="refundPaymentId">
+            <div class="mb-3">
+              <label for="refundAmount" class="form-label">Refund Amount ($)</label>
+              <input type="number" class="form-control" id="refundAmount" step="0.01" min="0" required>
+            </div>
+            <div class="mb-3">
+              <label for="refundReason" class="form-label">Reason for Refund</label>
+              <select class="form-select" id="refundReason" required>
+                <option value="">Select a reason</option>
+                <option value="customer_request">Customer Request</option>
+                <option value="defective_product">Defective Product</option>
+                <option value="wrong_item">Wrong Item Shipped</option>
+                <option value="late_delivery">Late Delivery</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="refundNotes" class="form-label">Additional Notes</label>
+              <textarea class="form-control" id="refundNotes" rows="3"></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="processRefundBtn">Process Refund</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-white bg-success border-0 toast-custom" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          <!-- Toast message will be inserted here -->
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // --- Global Data & Utility Functions ---
+    let payments = JSON.parse(localStorage.getItem('adminPayments')) || [
+      { id: 'PAY001', orderId: 'ORD001', customer: 'Alice Smith', amount: 1650.00, method: 'credit_card', date: '2023-10-26', status: 'completed', currency: 'USD', transactionId: 'txn_7a8b9c0d1e2f' },
+      { id: 'PAY002', orderId: 'ORD002', customer: 'Bob Johnson', amount: 600.00, method: 'paypal', date: '2023-10-25', status: 'completed', currency: 'USD', transactionId: 'txn_3b4c5d6e7f8g' },
+      { id: 'PAY003', orderId: 'ORD003', customer: 'Charlie Brown', amount: 850.00, method: 'credit_card', date: '2023-10-24', status: 'completed', currency: 'USD', transactionId: 'txn_9h0i1j2k3l4m' },
+      { id: 'PAY004', orderId: 'ORD004', customer: 'Diana Prince', amount: 450.00, method: 'credit_card', date: '2023-10-23', status: 'pending', currency: 'USD', transactionId: 'txn_5n6o7p8q9r0s' },
+      { id: 'PAY005', orderId: 'ORD005', customer: 'Eve Adams', amount: 950.00, method: 'apple_pay', date: '2023-10-22', status: 'completed', currency: 'USD', transactionId: 'txn_1t2u3v4w5x6y' },
+      { id: 'PAY006', orderId: 'ORD006', customer: 'Frank Wilson', amount: 1200.00, method: 'credit_card', date: '2023-10-21', status: 'refunded', currency: 'USD', transactionId: 'txn_7z8a9b0c1d2e', refundAmount: 1200.00 },
+      { id: 'PAY007', orderId: 'ORD007', customer: 'Grace Lee', amount: 750.00, method: 'paypal', date: '2023-10-20', status: 'failed', currency: 'USD', transactionId: 'txn_3f4g5h6i7j8k' },
+    ];
+
+    function savePayments() {
+      localStorage.setItem('adminPayments', JSON.stringify(payments));
+    }
+
+    function showToast(message, type = 'success') {
+      const toastLiveExample = document.getElementById('liveToast');
+      const toastBody = toastLiveExample.querySelector('.toast-body');
+      toastBody.textContent = message;
+
+      toastLiveExample.classList.remove('bg-success', 'bg-danger', 'bg-info');
+      if (type === 'success') toastLiveExample.classList.add('bg-success');
+      else if (type === 'error') toastLiveExample.classList.add('bg-danger');
+      else if (type === 'info') toastLiveExample.classList.add('bg-info');
+
+      const toast = new bootstrap.Toast(toastLiveExample);
+      toast.show();
+    }
+
+    // --- Navigation Logic ---
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.querySelector('.menu-toggle');
+      const adminNav = document.getElementById('adminNav');
+
+      menuToggle.addEventListener('click', () => {
+        adminNav.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', adminNav.classList.contains('active'));
+      });
+
+      // Highlight active nav link
+      const currentPath = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.nav-link-custom');
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPath) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Initial render of payments
+      renderPayments();
+      updatePaymentStats();
+
+      // Process refund button
+      document.getElementById('processRefundBtn').addEventListener('click', processRefund);
+    });
+
+    // --- Payments Logic ---
+    function getPaymentMethodIcon(method) {
+      switch(method) {
+        case 'credit_card':
+          return '<i class="fas fa-credit-card payment-icon"></i> Credit Card';
+        case 'paypal':
+          return '<i class="fab fa-paypal payment-icon"></i> PayPal';
+        case 'apple_pay':
+          return '<i class="fab fa-apple payment-icon"></i> Apple Pay';
+        case 'google_pay':
+          return '<i class="fab fa-google payment-icon"></i> Google Pay';
+        default:
+          return '<i class="fas fa-money-bill payment-icon"></i> ' + method;
+      }
+    }
+
+    function getStatusClass(status) {
+      switch(status) {
+        case 'completed':
+          return 'status-completed';
+        case 'pending':
+          return 'status-pending';
+        case 'failed':
+          return 'status-failed';
+        case 'refunded':
+          return 'status-refunded';
+        default:
+          return '';
+      }
+    }
+
+    function updatePaymentStats() {
+      const totalRevenue = payments
+        .filter(p => p.status === 'completed')
+        .reduce((sum, p) => sum + p.amount, 0);
+      
+      const pendingPayments = payments.filter(p => p.status === 'pending').length;
+      const successfulPayments = payments.filter(p => p.status === 'completed').length;
+      const refundedAmount = payments
+        .filter(p => p.status === 'refunded')
+        .reduce((sum, p) => sum + (p.refundAmount || p.amount), 0);
+
+      document.getElementById('totalRevenue').textContent = `$${totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById('pendingPayments').textContent = pendingPayments;
+      document.getElementById('successfulPayments').textContent = successfulPayments;
+      document.getElementById('refundedAmount').textContent = `$${refundedAmount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function renderPayments() {
+      const paymentsTableBody = document.getElementById('paymentsTableBody');
+      paymentsTableBody.innerHTML = '';
+
+      if (payments.length === 0) {
+        paymentsTableBody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-5">No payments found.</td></tr>';
+        return;
+      }
+
+      payments.sort((a, b) => new Date(b.date) - new Date(a.date)).forEach(payment => {
+        const statusClass = getStatusClass(payment.status);
+        
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${payment.id}</td>
+          <td>${payment.orderId}</td>
+          <td>${payment.customer}</td>
+          <td>$${payment.amount.toFixed(2)}</td>
+          <td>
+            <div class="payment-method">
+              ${getPaymentMethodIcon(payment.method)}
+            </div>
+          </td>
+          <td>${payment.date}</td>
+          <td><span class="status-badge ${statusClass}">${payment.status.charAt(0).toUpperCase() + payment.status.slice(1)}</span></td>
+          <td>
+            <button class="btn-action view" onclick="viewPaymentDetails('${payment.id}')">
+              <i class="fas fa-eye"></i> View
+            </button>
+            ${payment.status === 'completed' ? `
+              <button class="btn-action refund" onclick="openRefundModal('${payment.id}')">
+                <i class="fas fa-undo"></i> Refund
+              </button>
+            ` : ''}
+          </td>
+        `;
+        paymentsTableBody.appendChild(row);
+      });
+    }
+
+    function viewPaymentDetails(paymentId) {
+      const payment = payments.find(p => p.id === paymentId);
+      if (!payment) return;
+
+      const paymentDetailsContent = document.getElementById('paymentDetailsContent');
+      paymentDetailsContent.innerHTML = `
+        <div class="payment-details-grid">
+          <div class="payment-detail-item">
+            <div class="payment-detail-label">Payment ID</div>
+            <div>${payment.id}</div>
+          </div>
+          <div class="payment-detail-item">
+            <div class="payment-detail-label">Order ID</div>
+            <div>${payment.orderId}</div>
+          </div>
+          <div class="payment-detail-item">
+            <div class="payment-detail-label">Customer</div>
+            <div>${payment.customer}</div>
+          </div>
+          <div class="payment-detail-item">
+            <div class="payment-detail-label">Amount</div>
+            <div>$${payment.amount.toFixed(2)} ${payment.currency}</div>
+          </div>
+          <div class="payment-detail-item">
+            <div class="payment-detail-label">Payment Method</div>
+            <div>${getPaymentMethodIcon(payment.method)}</div>
+          </div>
+          <div class="payment-detail-item">
+            <div class="payment-detail-label">Date</div>
+            <div>${payment.date}</div>
+          </div>
+          <div class="payment-detail-item">
+            <div class="payment-detail-label">Status</div>
+            <div><span class="status-badge ${getStatusClass(payment.status)}">${payment.status.charAt(0).toUpperCase() + payment.status.slice(1)}</span></div>
+          </div>
+          <div class="payment-detail-item">
+            <div class="payment-detail-label">Transaction ID</div>
+            <div>${payment.transactionId}</div>
+          </div>
+        </div>
+        ${payment.refundAmount ? `
+          <div class="mt-3 p-3 bg-dark rounded">
+            <div class="payment-detail-label">Refund Information</div>
+            <div>Refund Amount: $${payment.refundAmount.toFixed(2)}</div>
+            ${payment.refundReason ? `<div>Reason: ${payment.refundReason}</div>` : ''}
+            ${payment.refundNotes ? `<div>Notes: ${payment.refundNotes}</div>` : ''}
+          </div>
+        ` : ''}
+      `;
+
+      const modal = new bootstrap.Modal(document.getElementById('paymentDetailsModal'));
+      modal.show();
+    }
+
+    function openRefundModal(paymentId) {
+      const payment = payments.find(p => p.id === paymentId);
+      if (!payment) return;
+
+      document.getElementById('refundPaymentId').value = payment.id;
+      document.getElementById('refundAmount').value = payment.amount;
+      document.getElementById('refundAmount').max = payment.amount;
+
+      const modal = new bootstrap.Modal(document.getElementById('refundModal'));
+      modal.show();
+    }
+
+    function processRefund() {
+      const paymentId = document.getElementById('refundPaymentId').value;
+      const refundAmount = parseFloat(document.getElementById('refundAmount').value);
+      const refundReason = document.getElementById('refundReason').value;
+      const refundNotes = document.getElementById('refundNotes').value;
+
+      if (!refundReason) {
+        showToast('Please select a refund reason', 'error');
+        return;
+      }
+
+      const payment = payments.find(p => p.id === paymentId);
+      if (payment) {
+        if (refundAmount > payment.amount) {
+          showToast('Refund amount cannot exceed original payment amount', 'error');
+          return;
+        }
+
+        payment.status = 'refunded';
+        payment.refundAmount = refundAmount;
+        payment.refundReason = refundReason;
+        payment.refundNotes = refundNotes;
+        payment.refundDate = new Date().toISOString().split('T')[0];
+
+        savePayments();
+        renderPayments();
+        updatePaymentStats();
+        showToast(`Refund processed successfully for $${refundAmount.toFixed(2)}`);
+        
+        const modal = bootstrap.Modal.getInstance(document.getElementById('refundModal'));
+        modal.hide();
+      }
+    }
+  </script>
+</body>
+</html>

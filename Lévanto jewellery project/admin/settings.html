@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings | Lévanto Timepieces</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --dark: #0a0a0a;
+      --dark-gray: #1a1a1a;
+      --gray: #777;
+      --light: #f8f8f8;
+      --card-bg: #222;
+      --card-shadow: rgba(212, 175, 55, 0.3);
+      --toast-bg: var(--gold);
+      --toast-color: var(--dark);
+    }
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background-color: var(--dark);
+      color: var(--light);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    /* Admin Header */
+    header {
+      background: var(--dark-gray);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 1px;
+      user-select: none;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      font-weight: 500;
+      font-size: 1rem;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: background-color 0.3s, color 0.3s;
+      color: var(--light);
+      white-space: nowrap;
+    }
+    nav a:hover,
+    nav a.active {
+      background: var(--gold);
+      color: var(--dark);
+      text-decoration: none;
+    }
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-around;
+      width: 2rem;
+      height: 2rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      z-index: 1200;
+    }
+    .menu-toggle span {
+      width: 2rem;
+      height: 0.25rem;
+      background: var(--light);
+      border-radius: 10px;
+      transition: all 0.3s linear;
+      position: relative;
+      transform-origin: 1px;
+    }
+    .menu-toggle.active span:nth-child(1) {
+      transform: rotate(45deg);
+    }
+    .menu-toggle.active span:nth-child(2) {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    .menu-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg);
+    }
+    /* Main Content Area */
+    .main-content {
+      padding: 2rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    /* Settings Tabs */
+    .settings-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 1rem;
+    }
+    .settings-tab {
+      padding: 0.75rem 1.5rem;
+      background: var(--dark-gray);
+      border: none;
+      border-radius: 4px;
+      color: var(--light);
+      cursor: pointer;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .settings-tab.active {
+      background: var(--gold);
+      color: var(--dark);
+    }
+    .settings-tab:hover:not(.active) {
+      background: rgba(255,255,255,0.1);
+    }
+    /* Settings Content */
+    .settings-content {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 0 15px var(--card-shadow);
+    }
+    .settings-section {
+      display: none;
+    }
+    .settings-section.active {
+      display: block;
+    }
+    .settings-section h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+    .form-label {
+      color: var(--light);
+      font-weight: 500;
+    }
+    .form-control, .form-select {
+      background: var(--dark-gray);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--light);
+    }
+    .form-control:focus, .form-select:focus {
+      background: var(--dark-gray);
+      border-color: var(--gold);
+      color: var(--light);
+      box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+    }
+    .form-text {
+      color: var(--gray);
+    }
+    .btn-save {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .btn-save:hover {
+      background: #e6c158;
+    }
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10000;
+    }
+    .toast-custom {
+      background: var(--toast-bg);
+      color: var(--toast-color);
+      border: none;
+    }
+    /* Responsive */
+    @media (max-width: 768px) {
+      .main-content {
+        padding: 1.5rem 1.5rem;
+      }
+      .settings-tabs {
+        flex-direction: column;
+      }
+      nav {
+        display: none; /* Mobile nav handled by menu toggle */
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      nav.active {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 60px;
+        right: 0;
+        background: var(--dark-gray);
+        width: 70%;
+        height: calc(100vh - 60px);
+        padding: 1rem 2rem;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.7);
+        z-index: 1200;
+      }
+      nav a {
+        padding: 1rem 0;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" tabindex="0">Lévanto Admin</div>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="adminNav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="adminNav" role="navigation" aria-label="Admin Navigation">
+      <a href="dashboard.html" class="nav-link-custom">Dashboard</a>
+      <a href="products.html" class="nav-link-custom">Products</a>
+      <a href="orders.html" class="nav-link-custom">Orders</a>
+      <a href="customers.html" class="nav-link-custom">Customers</a>
+      <a href="inventory.html" class="nav-link-custom">Inventory</a>
+      <a href="payments.html" class="nav-link-custom">Payments</a>
+      <a href="promotions.html" class="nav-link-custom">Promotions</a>
+      <a href="content.html" class="nav-link-custom">Content</a>
+      <a href="reports.html" class="nav-link-custom">Reports</a>
+      <a href="users.html" class="nav-link-custom">Users</a>
+      <a href="settings.html" class="nav-link-custom active" aria-current="page">Settings</a>
+      <a href="../user_site_home.html" target="_blank" class="nav-link-custom">View Live Site</a>
+    </nav>
+  </header>
+
+  <div class="main-content">
+    <h1 tabindex="0">Admin Settings</h1>
+
+    <div class="settings-tabs">
+      <button class="settings-tab active" data-tab="general">General</button>
+      <button class="settings-tab" data-tab="store">Store Settings</button>
+      <button class="settings-tab" data-tab="shipping">Shipping</button>
+      <button class="settings-tab" data-tab="payment">Payment</button>
+      <button class="settings-tab" data-tab="notifications">Notifications</button>
+      <button class="settings-tab" data-tab="security">Security</button>
+    </div>
+
+    <div class="settings-content">
+      <!-- General Settings -->
+      <div class="settings-section active" id="general-settings">
+        <h2>General Settings</h2>
+        <form id="generalForm">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="siteName" class="form-label">Site Name</label>
+                <input type="text" class="form-control" id="siteName" value="Lévanto Timepieces">
+              </div>
+              <div class="mb-3">
+                <label for="siteDescription" class="form-label">Site Description</label>
+                <textarea class="form-control" id="siteDescription" rows="3">Luxury timepieces and fine jewellery for the discerning customer.</textarea>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="adminEmail" class="form-label">Admin Email</label>
+                <input type="email" class="form-control" id="adminEmail" value="admin@levanto.com">
+              </div>
+              <div class="mb-3">
+                <label for="timezone" class="form-label">Timezone</label>
+                <select class="form-select" id="timezone">
+                  <option value="EST">Eastern Standard Time (EST)</option>
+                  <option value="CST">Central Standard Time (CST)</option>
+                  <option value="MST">Mountain Standard Time (MST)</option>
+                  <option value="PST" selected>Pacific Standard Time (PST)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="siteLogo" class="form-label">Site Logo URL</label>
+            <input type="url" class="form-control" id="siteLogo" value="https://via.placeholder.com/150/d4af37/0a0a0a?text=Lévanto">
+            <div class="form-text">Recommended size: 150x50 pixels</div>
+          </div>
+          <button type="button" class="btn-save" onclick="saveSettings('general')">Save General Settings</button>
+        </form>
+      </div>
+
+      <!-- Store Settings -->
+      <div class="settings-section" id="store-settings">
+        <h2>Store Settings</h2>
+        <form id="storeForm">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="currency" class="form-label">Currency</label>
+                <select class="form-select" id="currency">
+                  <option value="USD" selected>US Dollar (USD)</option>
+                  <option value="EUR">Euro (EUR)</option>
+                  <option value="GBP">British Pound (GBP)</option>
+                  <option value="CAD">Canadian Dollar (CAD)</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="taxRate" class="form-label">Tax Rate (%)</label>
+                <input type="number" class="form-control" id="taxRate" value="8.5" step="0.1" min="0" max="30">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="lowStockThreshold" class="form-label">Low Stock Threshold</label>
+                <input type="number" class="form-control" id="lowStockThreshold" value="5" min="1">
+                <div class="form-text">Products with stock below this value will be marked as low stock</div>
+              </div>
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="outOfStockPurchases" checked>
+                <label class="form-check-label" for="outOfStockPurchases">Allow purchases when out of stock</label>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-save" onclick="saveSettings('store')">Save Store Settings</button>
+        </form>
+      </div>
+
+      <!-- Shipping Settings -->
+      <div class="settings-section" id="shipping-settings">
+        <h2>Shipping Settings</h2>
+        <form id="shippingForm">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="shippingOrigin" class="form-label">Shipping Origin</label>
+                <input type="text" class="form-control" id="shippingOrigin" value="New York, NY">
+              </div>
+              <div class="mb-3">
+                <label for="standardShipping" class="form-label">Standard Shipping Cost ($)</label>
+                <input type="number" class="form-control" id="standardShipping" value="9.99" step="0.01" min="0">
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="expressShipping" class="form-label">Express Shipping Cost ($)</label>
+                <input type="number" class="form-control" id="expressShipping" value="19.99" step="0.01" min="0">
+              </div>
+              <div class="mb-3">
+                <label for="freeShippingThreshold" class="form-label">Free Shipping Threshold ($)</label>
+                <input type="number" class="form-control" id="freeShippingThreshold" value="200" step="0.01" min="0">
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Shipping Methods</label>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="shippingStandard" checked>
+              <label class="form-check-label" for="shippingStandard">Standard Shipping (5-7 business days)</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="shippingExpress" checked>
+              <label class="form-check-label" for="shippingExpress">Express Shipping (2-3 business days)</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="shippingOvernight">
+              <label class="form-check-label" for="shippingOvernight">Overnight Shipping</label>
+            </div>
+          </div>
+          <button type="button" class="btn-save" onclick="saveSettings('shipping')">Save Shipping Settings</button>
+        </form>
+      </div>
+
+      <!-- Payment Settings -->
+      <div class="settings-section" id="payment-settings">
+        <h2>Payment Settings</h2>
+        <form id="paymentForm">
+          <div class="mb-3">
+            <label class="form-label">Payment Methods</label>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="paymentCreditCard" checked>
+              <label class="form-check-label" for="paymentCreditCard">Credit/Debit Card</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="paymentPayPal" checked>
+              <label class="form-check-label" for="paymentPayPal">PayPal</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="paymentApplePay">
+              <label class="form-check-label" for="paymentApplePay">Apple Pay</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="paymentGooglePay">
+              <label class="form-check-label" for="paymentGooglePay">Google Pay</label>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="paymentInstructions" class="form-label">Payment Instructions</label>
+            <textarea class="form-control" id="paymentInstructions" rows="3">All payments are processed securely. Your payment information is encrypted and never stored on our servers.</textarea>
+          </div>
+          <button type="button" class="btn-save" onclick="saveSettings('payment')">Save Payment Settings</button>
+        </form>
+      </div>
+
+      <!-- Notification Settings -->
+      <div class="settings-section" id="notifications-settings">
+        <h2>Notification Settings</h2>
+        <form id="notificationsForm">
+          <div class="mb-3">
+            <label class="form-label">Email Notifications</label>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="notifyNewOrders" checked>
+              <label class="form-check-label" for="notifyNewOrders">New orders</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="notifyLowStock" checked>
+              <label class="form-check-label" for="notifyLowStock">Low stock alerts</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="notifyNewCustomers">
+              <label class="form-check-label" for="notifyNewCustomers">New customer registrations</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="notifyReviews">
+              <label class="form-check-label" for="notifyReviews">New product reviews</label>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="notificationEmail" class="form-label">Notification Email</label>
+            <input type="email" class="form-control" id="notificationEmail" value="notifications@levanto.com">
+            <div class="form-text">Email address where notifications will be sent</div>
+          </div>
+          <button type="button" class="btn-save" onclick="saveSettings('notifications')">Save Notification Settings</button>
+        </form>
+      </div>
+
+      <!-- Security Settings -->
+      <div class="settings-section" id="security-settings">
+        <h2>Security Settings</h2>
+        <form id="securityForm">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="sessionTimeout" class="form-label">Session Timeout (minutes)</label>
+                <input type="number" class="form-control" id="sessionTimeout" value="60" min="5" max="480">
+                <div class="form-text">Automatically log out after this period of inactivity</div>
+              </div>
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="twoFactorAuth">
+                <label class="form-check-label" for="twoFactorAuth">Enable Two-Factor Authentication</label>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label for="passwordExpiry" class="form-label">Password Expiry (days)</label>
+                <input type="number" class="form-control" id="passwordExpiry" value="90" min="30" max="365">
+                <div class="form-text">Require password change after this many days</div>
+              </div>
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="loginAlerts" checked>
+                <label class="form-check-label" for="loginAlerts">Send email alerts for new logins</label>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-save" onclick="saveSettings('security')">Save Security Settings</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-white bg-success border-0 toast-custom" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          <!-- Toast message will be inserted here -->
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // --- Global Data & Utility Functions ---
+    let settings = JSON.parse(localStorage.getItem('adminSettings')) || {
+      general: {
+        siteName: "Lévanto Timepieces",
+        siteDescription: "Luxury timepieces and fine jewellery for the discerning customer.",
+        adminEmail: "admin@levanto.com",
+        timezone: "PST",
+        siteLogo: "https://via.placeholder.com/150/d4af37/0a0a0a?text=Lévanto"
+      },
+      store: {
+        currency: "USD",
+        taxRate: 8.5,
+        lowStockThreshold: 5,
+        outOfStockPurchases: true
+      },
+      shipping: {
+        shippingOrigin: "New York, NY",
+        standardShipping: 9.99,
+        expressShipping: 19.99,
+        freeShippingThreshold: 200,
+        shippingMethods: {
+          standard: true,
+          express: true,
+          overnight: false
+        }
+      },
+      payment: {
+        methods: {
+          creditCard: true,
+          payPal: true,
+          applePay: false,
+          googlePay: false
+        },
+        instructions: "All payments are processed securely. Your payment information is encrypted and never stored on our servers."
+      },
+      notifications: {
+        newOrders: true,
+        lowStock: true,
+        newCustomers: false,
+        reviews: false,
+        email: "notifications@levanto.com"
+      },
+      security: {
+        sessionTimeout: 60,
+        twoFactorAuth: false,
+        passwordExpiry: 90,
+        loginAlerts: true
+      }
+    };
+
+    function saveSettingsToStorage() {
+      localStorage.setItem('adminSettings', JSON.stringify(settings));
+    }
+
+    function showToast(message, type = 'success') {
+      const toastLiveExample = document.getElementById('liveToast');
+      const toastBody = toastLiveExample.querySelector('.toast-body');
+      toastBody.textContent = message;
+
+      toastLiveExample.classList.remove('bg-success', 'bg-danger', 'bg-info');
+      if (type === 'success') toastLiveExample.classList.add('bg-success');
+      else if (type === 'error') toastLiveExample.classList.add('bg-danger');
+      else if (type === 'info') toastLiveExample.classList.add('bg-info');
+
+      const toast = new bootstrap.Toast(toastLiveExample);
+      toast.show();
+    }
+
+    // --- Navigation Logic ---
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.querySelector('.menu-toggle');
+      const adminNav = document.getElementById('adminNav');
+
+      menuToggle.addEventListener('click', () => {
+        adminNav.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+        menuToggle.setAttribute('aria-expanded', adminNav.classList.contains('active'));
+      });
+
+      // Highlight active nav link
+      const currentPath = window.location.pathname.split('/').pop();
+      const navLinks = document.querySelectorAll('.nav-link-custom');
+      navLinks.forEach(link => {
+        if (link.getAttribute('href') === currentPath) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+
+      // Settings tabs
+      const settingsTabs = document.querySelectorAll('.settings-tab');
+      settingsTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const tabId = tab.getAttribute('data-tab');
+          
+          // Update active tab
+          settingsTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          
+          // Show corresponding section
+          document.querySelectorAll('.settings-section').forEach(section => {
+            section.classList.remove('active');
+          });
+          document.getElementById(`${tabId}-settings`).classList.add('active');
+        });
+      });
+
+      // Load settings into forms
+      loadSettings();
+    });
+
+    // --- Settings Logic ---
+    function loadSettings() {
+      // General Settings
+      document.getElementById('siteName').value = settings.general.siteName;
+      document.getElementById('siteDescription').value = settings.general.siteDescription;
+      document.getElementById('adminEmail').value = settings.general.adminEmail;
+      document.getElementById('timezone').value = settings.general.timezone;
+      document.getElementById('siteLogo').value = settings.general.siteLogo;
+
+      // Store Settings
+      document.getElementById('currency').value = settings.store.currency;
+      document.getElementById('taxRate').value = settings.store.taxRate;
+      document.getElementById('lowStockThreshold').value = settings.store.lowStockThreshold;
+      document.getElementById('outOfStockPurchases').checked = settings.store.outOfStockPurchases;
+
+      // Shipping Settings
+      document.getElementById('shippingOrigin').value = settings.shipping.shippingOrigin;
+      document.getElementById('standardShipping').value = settings.shipping.standardShipping;
+      document.getElementById('expressShipping').value = settings.shipping.expressShipping;
+      document.getElementById('freeShippingThreshold').value = settings.shipping.freeShippingThreshold;
+      document.getElementById('shippingStandard').checked = settings.shipping.shippingMethods.standard;
+      document.getElementById('shippingExpress').checked = settings.shipping.shippingMethods.express;
+      document.getElementById('shippingOvernight').checked = settings.shipping.shippingMethods.overnight;
+
+      // Payment Settings
+      document.getElementById('paymentCreditCard').checked = settings.payment.methods.creditCard;
+      document.getElementById('paymentPayPal').checked = settings.payment.methods.payPal;
+      document.getElementById('paymentApplePay').checked = settings.payment.methods.applePay;
+      document.getElementById('paymentGooglePay').checked = settings.payment.methods.googlePay;
+      document.getElementById('paymentInstructions').value = settings.payment.instructions;
+
+      // Notification Settings
+      document.getElementById('notifyNewOrders').checked = settings.notifications.newOrders;
+      document.getElementById('notifyLowStock').checked = settings.notifications.lowStock;
+      document.getElementById('notifyNewCustomers').checked = settings.notifications.newCustomers;
+      document.getElementById('notifyReviews').checked = settings.notifications.reviews;
+      document.getElementById('notificationEmail').value = settings.notifications.email;
+
+      // Security Settings
+      document.getElementById('sessionTimeout').value = settings.security.sessionTimeout;
+      document.getElementById('twoFactorAuth').checked = settings.security.twoFactorAuth;
+      document.getElementById('passwordExpiry').value = settings.security.passwordExpiry;
+      document.getElementById('loginAlerts').checked = settings.security.loginAlerts;
+    }
+
+    function saveSettings(section) {
+      switch(section) {
+        case 'general':
+          settings.general = {
+            siteName: document.getElementById('siteName').value,
+            siteDescription: document.getElementById('siteDescription').value,
+            adminEmail: document.getElementById('adminEmail').value,
+            timezone: document.getElementById('timezone').value,
+            siteLogo: document.getElementById('siteLogo').value
+          };
+          break;
+        case 'store':
+          settings.store = {
+            currency: document.getElementById('currency').value,
+            taxRate: parseFloat(document.getElementById('taxRate').value),
+            lowStockThreshold: parseInt(document.getElementById('lowStockThreshold').value),
+            outOfStockPurchases: document.getElementById('outOfStockPurchases').checked
+          };
+          break;
+        case 'shipping':
+          settings.shipping = {
+            shippingOrigin: document.getElementById('shippingOrigin').value,
+            standardShipping: parseFloat(document.getElementById('standardShipping').value),
+            expressShipping: parseFloat(document.getElementById('expressShipping').value),
+            freeShippingThreshold: parseFloat(document.getElementById('freeShippingThreshold').value),
+            shippingMethods: {
+              standard: document.getElementById('shippingStandard').checked,
+              express: document.getElementById('shippingExpress').checked,
+              overnight: document.getElementById('shippingOvernight').checked
+            }
+          };
+          break;
+        case 'payment':
+          settings.payment = {
+            methods: {
+              creditCard: document.getElementById('paymentCreditCard').checked,
+              payPal: document.getElementById('paymentPayPal').checked,
+              applePay: document.getElementById('paymentApplePay').checked,
+              googlePay: document.getElementById('paymentGooglePay').checked
+            },
+            instructions: document.getElementById('paymentInstructions').value
+          };
+          break;
+        case 'notifications':
+          settings.notifications = {
+            newOrders: document.getElementById('notifyNewOrders').checked,
+            lowStock: document.getElementById('notifyLowStock').checked,
+            newCustomers: document.getElementById('notifyNewCustomers').checked,
+            reviews: document.getElementById('notifyReviews').checked,
+            email: document.getElementById('notificationEmail').value
+          };
+          break;
+        case 'security':
+          settings.security = {
+            sessionTimeout: parseInt(document.getElementById('sessionTimeout').value),
+            twoFactorAuth: document.getElementById('twoFactorAuth').checked,
+            passwordExpiry: parseInt(document.getElementById('passwordExpiry').value),
+            loginAlerts: document.getElementById('loginAlerts').checked
+          };
+          break;
+      }
+
+      saveSettingsToStorage();
+      showToast(`${section.charAt(0).toUpperCase() + section.slice(1)} settings saved successfully`);
+    }
+  </script>
+</body>
+</html>

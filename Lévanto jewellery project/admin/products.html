@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management | Lévanto Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --light: #f8f8f8;
+            --gray: #777;
+            --dark-gray: #1a1a1a;
+        }
+        * {
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--light);
+            background: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { 
+            text-decoration: none; 
+            color: inherit; 
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--dark);
+            color: var(--light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        nav ul li a {
+            color: var(--light);
+            font-weight: 400;
+            transition: color 0.3s;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+        nav ul li a.active {
+            color: var(--gold);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        /* Page Header */
+        .page-header {
+            height: 30vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1581793746483-8e6afe58475f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            color: var(--light);
+            position: relative;
+        }
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 1rem;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+        .page-header p { 
+            font-size: 1.2rem; 
+            margin-bottom: 2rem; 
+            color: var(--light);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sections */
+        section {
+            padding: 3rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        /* Admin Controls */
+        .admin-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--dark);
+            border-radius: 4px;
+            padding: 0.5rem 1rem;
+            width: 300px;
+        }
+        .search-box input {
+            background: transparent;
+            border: none;
+            color: var(--light);
+            padding: 0.5rem;
+            width: 100%;
+            outline: none;
+        }
+        .search-box i {
+            color: var(--gold);
+        }
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--dark);
+        }
+        .btn-primary:hover {
+            background: #c19b2e;
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+        }
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #218838;
+        }
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+        .btn-info:hover {
+            background: #138496;
+        }
+
+        /* Products Table */
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--dark);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .products-table th,
+        .products-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .products-table th {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        .products-table tr:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .action-buttons .btn {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.7rem;
+        }
+
+        /* Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: var(--dark);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 4px solid var(--gold);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: var(--dark);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .modal-header h2 {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+        }
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .close-modal:hover {
+            color: var(--gold);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--light);
+            font-weight: 500;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--dark-gray);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            color: var(--light);
+            font-family: 'Roboto', sans-serif;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 3rem 10% 2rem;
+            margin-top: 3rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand {
+            margin-bottom: 1.5rem;
+        }
+        .footer-brand h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .footer-brand p {
+            color: var(--gray);
+            font-size: 1rem;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+        .footer-links h3, .footer-services h3, .footer-contact h3 {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        .footer-links h3:after, .footer-services h3:after, .footer-contact h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+        .footer-links ul, .footer-services ul {
+            list-style: none;
+        }
+        .footer-links li, .footer-services li {
+            margin-bottom: 0.8rem;
+        }
+        .footer-links a, .footer-services a {
+            color: var(--gray);
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+        .footer-links a:hover, .footer-services a:hover {
+            color: var(--gold);
+        }
+        .footer-contact p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .footer-contact i {
+            color: var(--gold);
+            width: 20px;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--dark-gray);
+            color: var(--gold);
+            transition: all 0.3s;
+        }
+        .social-icons a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            section {
+                padding: 3rem 5%;
+            }
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            .admin-controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .search-box {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .products-table {
+                display: block;
+                overflow-x: auto;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            .footer-links h3:after, 
+            .footer-services h3:after, 
+            .footer-contact h3:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .footer-brand p {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            nav .logo {
+                font-size: 1.5rem;
+            }
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+            .modal-content {
+                padding: 1.5rem;
+            }
+            .modal-footer {
+                flex-direction: column;
+            }
+            .modal-footer .btn {
+                width: 100%;
+            }
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+            nav .logo {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Lévanto</div>
+        <ul>
+            <li><a href="timepieces.html">Timepieces</a></li>
+            <li><a href="products.html" class="active">Admin Panel</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-header-content">
+            <h1>Product Management</h1>
+            <p>Manage your timepieces collection with our admin panel</p>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section>
+        <h2 class="section-title">All Products</h2>
+        
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="totalProducts">0</div>
+                <div class="stat-label">Total Products</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="mensProducts">0</div>
+                <div class="stat-label">Men's Products</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="womensProducts">0</div>
+                <div class="stat-label">Women's Products</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalValue">$0</div>
+                <div class="stat-label">Total Inventory Value</div>
+            </div>
+        </div>
+        
+        <div class="admin-controls">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search products...">
+            </div>
+            <div>
+                <button class="btn btn-info" id="importProductsBtn">
+                    <i class="fas fa-download"></i> Import All 80 Products
+                </button>
+                <button class="btn btn-primary" id="addProductBtn">
+                    <i class="fas fa-plus"></i> Add New Product
+                </button>
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table class="products-table">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Brand</th>
+                        <th>Gender</th>
+                        <th>Price</th>
+                        <th>SKU</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                    <!-- Products will be loaded here dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+        <!-- Add/Edit Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Product</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <form id="productForm">
+                <input type="hidden" id="productId">
+                
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" class="form-control" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productBrand">Brand</label>
+                        <select id="productBrand" class="form-control" required>
+                            <option value="">Select Brand</option>
+                            <option value="Rolex">Rolex</option>
+                            <option value="Citizen">Citizen</option>
+                            <option value="Rado">Rado</option>
+                            <option value="Hublot">Hublot</option>
+                            <option value="Omega">Omega</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productGender">Gender</label>
+                        <select id="productGender" class="form-control" required>
+                            <option value="">Select Gender</option>
+                            <option value="male">Men's</option>
+                            <option value="female">Women's</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productPrice">Price ($)</label>
+                        <input type="number" id="productPrice" class="form-control" min="0" step="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="productSku">SKU</label>
+                        <input type="text" id="productSku" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productImage">Image</label>
+                    <input type="text" id="productImage" class="form-control" placeholder="Image filename (e.g., rolex-submariner.jpg)" required>
+                    <div class="upload-btn-wrapper">
+                        <button class="upload-btn" type="button"><i class="fas fa-upload"></i> Upload Image</button>
+                        <input type="file" id="imageUpload" accept="image/*">
+                    </div>
+                    <div class="image-preview-container">
+                        <img id="imagePreview" class="image-preview" src="" alt="Image Preview">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" class="form-control" rows="3" required></textarea>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveProductBtn">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h2>Lévanto</h2>
+                <p>Crafting timeless elegance since 1985. Our commitment to quality and craftsmanship ensures each piece tells a story of luxury and sophistication.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="timepieces.html">Timepieces</a></li>
+                    <li><a href="products.html">Admin Panel</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, New York, NY 10001</p>
+                <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                <p><i class="fas fa-envelope"></i> info@levanto.com</p>
+                <p><i class="fas fa-clock"></i> Mon-Sat: 10AM - 8PM, Sun: 12PM - 6PM</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Lévanto Luxury Goods. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+        <script>
+        // DOM Elements
+        const productsTableBody = document.getElementById('productsTableBody');
+        const productModal = document.getElementById('productModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const productForm = document.getElementById('productForm');
+        const addProductBtn = document.getElementById('addProductBtn');
+        const importProductsBtn = document.getElementById('importProductsBtn');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const searchInput = document.getElementById('searchInput');
+        const totalProductsEl = document.getElementById('totalProducts');
+        const mensProductsEl = document.getElementById('mensProducts');
+        const womensProductsEl = document.getElementById('womensProducts');
+        const totalValueEl = document.getElementById('totalValue');
+        const imageUpload = document.getElementById('imageUpload');
+        const imagePreview = document.getElementById('imagePreview');
+        const productImageInput = document.getElementById('productImage');
+
+        // Image upload functionality
+        imageUpload.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                    
+                    // Set the filename in the image input field
+                    productImageInput.value = file.name;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Function to extract all 80 products from Timepieces page structure
+        function extractAll80Products() {
+            const products = [];
+            
+            // Men's Products (40 products)
+            const mensProducts = [
+                // Rolex Men's (8 products)
+                { name: 'Rolex Submariner', brand: 'Rolex', gender: 'male', price: 8500, sku: 'RLX-M-001', image: 'rolex-submariner.jpg', description: 'Iconic dive watch with 300m water resistance and ceramic bezel' },
+                { name: 'Rolex GMT-Master II', brand: 'Rolex', gender: 'male', price: 10800, sku: 'RLX-M-002', image: 'rolex-gmt-master.jpg', description: 'Dual timezone watch with 24-hour bezel for global travelers' },
+                { name: 'Rolex Daytona', brand: 'Rolex', gender: 'male', price: 13500, sku: 'RLX-M-003', image: 'rolex-daytona.jpg', description: 'Legendary chronograph built for professional racing drivers' },
+                { name: 'Rolex Yacht-Master', brand: 'Rolex', gender: 'male', price: 11200, sku: 'RLX-M-004', image: 'rolex-yacht-master.jpg', description: 'Nautical-inspired timepiece with bidirectional rotatable bezel' },
+                { name: 'Rolex Explorer II', brand: 'Rolex', gender: 'male', price: 8950, sku: 'RLX-M-005', image: 'rolex-explorer.jpg', description: 'Robust watch with 24-hour display for cave explorers' },
+                { name: 'Rolex Sea-Dweller', brand: 'Rolex', gender: 'male', price: 12800, sku: 'RLX-M-006', image: 'rolex-sea-dweller.jpg', description: 'Professional dive watch with helium escape valve for saturation diving' },
+                { name: 'Rolex Milgauss', brand: 'Rolex', gender: 'male', price: 8200, sku: 'RLX-M-007', image: 'rolex-milgauss.jpg', description: 'Designed for scientists with antimagnetic protection up to 1,000 gauss' },
+                { name: 'Rolex Air-King', brand: 'Rolex', gender: 'male', price: 7400, sku: 'RLX-M-008', image: 'rolex-air-king.jpg', description: 'Tribute to aviation pioneers with distinctive black dial' },
+
+                // Citizen Men's (8 products)
+                { name: 'Citizen Eco-Drive Promaster Diver', brand: 'Citizen', gender: 'male', price: 350, sku: 'CTZ-M-001', image: 'citizen-promaster.jpg', description: 'Professional dive watch powered by light with 200m water resistance' },
+                { name: 'Citizen Eco-Drive Nighthawk', brand: 'Citizen', gender: 'male', price: 425, sku: 'CTZ-M-002', image: 'citizen-nighthawk.jpg', description: 'Aviation-inspired chronograph with slide-rule bezel for calculations' },
+                { name: 'Citizen Eco-Drive Chronograph', brand: 'Citizen', gender: 'male', price: 375, sku: 'CTZ-M-003', image: 'citizen-chronograph.jpg', description: 'Precision timing with multiple sub-dials and solar-powered movement' },
+                { name: 'Citizen Eco-Drive Promaster Navihawk', brand: 'Citizen', gender: 'male', price: 495, sku: 'CTZ-M-004', image: 'citizen-navihawk.jpg', description: 'Advanced aviation watch with world time and slide-rule functions' },
+                { name: 'Citizen Eco-Drive Garrison', brand: 'Citizen', gender: 'male', price: 285, sku: 'CTZ-M-005', image: 'citizen-garrison.jpg', description: 'Rugged field watch with durable construction and clear legibility' },
+                { name: 'Citizen Eco-Drive Brycen', brand: 'Citizen', gender: 'male', price: 325, sku: 'CTZ-M-006', image: 'citizen-brycen.jpg', description: 'Modern chronograph with tachymeter and date display' },
+                { name: 'Citizen Eco-Drive Attesa', brand: 'Citizen', gender: 'male', price: 650, sku: 'CTZ-M-007', image: 'citizen-attesa.jpg', description: 'Premium titanium watch with radio-controlled timekeeping' },
+                { name: 'Citizen Eco-Drive Satellite Wave', brand: 'Citizen', gender: 'male', price: 1200, sku: 'CTZ-M-008', image: 'citizen-satellite-wave.jpg', description: 'Advanced GPS timekeeping with worldwide timezone coverage' },
+
+                // Rado Men's (8 products)
+                { name: 'Rado Captain Cook', brand: 'Rado', gender: 'male', price: 2100, sku: 'RAD-M-001', image: 'rado-captain-cook.jpg', description: 'Vintage-inspired dive watch with high-tech ceramic bezel' },
+                { name: 'Rado HyperChrome', brand: 'Rado', gender: 'male', price: 1850, sku: 'RAD-M-002', image: 'rado-hyperchrome.jpg', description: 'Modern automatic watch with scratch-resistant ceramic case' },
+                { name: 'Rado D-Star', brand: 'Rado', gender: 'male', price: 2300, sku: 'RAD-M-003', image: 'rado-d-star.jpg', description: 'Elegant automatic with power reserve indicator and ceramic bracelet' },
+                { name: 'Rado True Square', brand: 'Rado', gender: 'male', price: 2600, sku: 'RAD-M-004', image: 'rado-true-square.jpg', description: 'Innovative square watch with high-tech ceramic construction' },
+                { name: 'Rado Centrix', brand: 'Rado', gender: 'male', price: 1950, sku: 'RAD-M-005', image: 'rado-centrix.jpg', description: 'Classic automatic with mother-of-pearl dial and ceramic bezel' },
+                { name: 'Rado Florence', brand: 'Rado', gender: 'male', price: 1750, sku: 'RAD-M-006', image: 'rado-florence.jpg', description: 'Elegant dress watch with Roman numerals and sapphire crystal' },
+                { name: 'Rado Coupole', brand: 'Rado', gender: 'male', price: 1650, sku: 'RAD-M-007', image: 'rado-coupole.jpg', description: 'Slim classic watch with domed sapphire crystal and ceramic case' },
+                { name: 'Rado DiaMaster', brand: 'Rado', gender: 'male', price: 3200, sku: 'RAD-M-008', image: 'rado-dia-master.jpg', description: 'Skeleton automatic with exhibition caseback and ceramic construction' },
+
+                // Hublot Men's (8 products)
+                { name: 'Hublot Big Bang', brand: 'Hublot', gender: 'male', price: 18500, sku: 'HUB-M-001', image: 'hublot-big-bang.jpg', description: 'Iconic chronograph with "fusion" of materials and skeleton dial' },
+                { name: 'Hublot Classic Fusion', brand: 'Hublot', gender: 'male', price: 8900, sku: 'HUB-M-002', image: 'hublot-classic-fusion.jpg', description: 'Elegant automatic with titanium case and minimalist design' },
+                { name: 'Hublot Spirit of Big Bang', brand: 'Hublot', gender: 'male', price: 22000, sku: 'HUB-M-003', image: 'hublot-spirit-of-big-bang.jpg', description: 'Barrel-shaped chronograph with skeleton movement and carbon case' },
+                { name: 'Hublot Big Bang Meca-10', brand: 'Hublot', gender: 'male', price: 25000, sku: 'HUB-M-004', image: 'hublot-meca-10.jpg', description: 'Innovative movement with 10-day power reserve indicator' },
+                { name: 'Hublot MP-05 LaFerrari', brand: 'Hublot', gender: 'male', price: 300000, sku: 'HUB-M-005', image: 'hublot-mp-05.jpg', description: 'Extraordinary watch with 50-day power reserve and 11 barrels' },
+                { name: 'Hublot Big Bang Unico', brand: 'Hublot', gender: 'male', price: 19800, sku: 'HUB-M-006', image: 'hublot-big-bang-unico.jpg', description: 'In-house chronograph movement with flyback function' },
+                { name: 'Hublot Classic Fusion Aerofusion', brand: 'Hublot', gender: 'male', price: 12500, sku: 'HUB-M-007', image: 'hublot-aerofusion.jpg', description: 'Skeleton chronograph with titanium case and ceramic bezel' },
+                { name: 'Hublot Big Bang Integral', brand: 'Hublot', gender: 'male', price: 28500, sku: 'HUB-M-008', image: 'hublot-integral.jpg', description: 'First Big Bang with fully integrated ceramic bracelet' },
+
+                // Omega Men's (8 products)
+                { name: 'Omega Seamaster Diver 300M', brand: 'Omega', gender: 'male', price: 5200, sku: 'OMG-M-001', image: 'omega-seamaster.jpg', description: 'Iconic dive watch with helium escape valve and wave-pattern dial' },
+                { name: 'Omega Speedmaster Moonwatch', brand: 'Omega', gender: 'male', price: 6300, sku: 'OMG-M-002', image: 'omega-speedmaster.jpg', description: 'Legendary chronograph worn on the moon with manual winding' },
+                { name: 'Omega Seamaster Aqua Terra', brand: 'Omega', gender: 'male', price: 5800, sku: 'OMG-M-003', image: 'omega-aqua-terra.jpg', description: 'Versatile watch with teak-pattern dial and 150m water resistance' },
+                { name: 'Omega Planet Ocean 600M', brand: 'Omega', gender: 'male', price: 6500, sku: 'OMG-M-004', image: 'omega-planet-ocean.jpg', description: 'Professional dive watch with 600m water resistance and helium valve' },
+                { name: 'Omega Seamaster 300', brand: 'Omega', gender: 'male', price: 7500, sku: 'OMG-M-005', image: 'omega-seamaster-300.jpg', description: 'Vintage-inspired dive watch with ceramic bezel and Master Chronometer' },
+                { name: 'Omega Globemaster', brand: 'Omega', gender: 'male', price: 7200, sku: 'OMG-M-006', image: 'omega-globemaster.jpg', description: 'Master Chronometer with pie-pan dial and fluted bezel' },
+                { name: 'Omega De Ville Trésor', brand: 'Omega', gender: 'male', price: 8200, sku: 'OMG-M-007', image: 'omega-tresor.jpg', description: 'Elegant dress watch with slim case and Master Chronometer movement' },
+                { name: 'Omega Railmaster', brand: 'Omega', gender: 'male', price: 5600, sku: 'OMG-M-008', image: 'omega-railmaster.jpg', description: 'Antimagnetic watch with denim-pattern dial and vintage styling' }
+            ];
+
+            // Women's Products (40 products)
+            const womensProducts = [
+                // Rolex Women's (8 products)
+                { name: 'Rolex Lady-Datejust', brand: 'Rolex', gender: 'female', price: 9500, sku: 'RLX-W-001', image: 'rolex-lady-datejust.jpg', description: 'Elegant watch with date function and iconic fluted bezel' },
+                { name: 'Rolex Pearlmaster', brand: 'Rolex', gender: 'female', price: 38500, sku: 'RLX-W-002', image: 'rolex-pearlmaster.jpg', description: 'Ultra-luxurious watch with diamond-set bezel and precious metals' },
+                { name: 'Rolex Oyster Perpetual', brand: 'Rolex', gender: 'female', price: 5800, sku: 'RLX-W-003', image: 'rolex-oyster-perpetual-w.jpg', description: 'Classic timepiece with vibrant dial colors and Oyster case' },
+                { name: 'Rolex Datejust 31', brand: 'Rolex', gender: 'female', price: 10200, sku: 'RLX-W-004', image: 'rolex-datejust-31.jpg', description: 'Timeless elegance with Jubilee bracelet and diamond markers' },
+                { name: 'Rolex Yacht-Master 37', brand: 'Rolex', gender: 'female', price: 11800, sku: 'RLX-W-005', image: 'rolex-yacht-master-w.jpg', description: 'Sporty elegance with Everose gold and Oysterflex bracelet' },
+                { name: 'Rolex Cellini Moonphase', brand: 'Rolex', gender: 'female', price: 26500, sku: 'RLX-W-006', image: 'rolex-cellini.jpg', description: 'Exquisite dress watch with moonphase complication and leather strap' },
+                { name: 'Rolex Lady-Datejust Pearlmaster', brand: 'Rolex', gender: 'female', price: 42500, sku: 'RLX-W-007', image: 'rolex-lady-datejust-pearlmaster.jpg', description: 'Ultimate luxury with gem-set bezel and Pearlmaster bracelet' },
+                { name: 'Rolex Datejust 28', brand: 'Rolex', gender: 'female', price: 8900, sku: 'RLX-W-008', image: 'rolex-datejust-28.jpg', description: 'Perfectly proportioned with floral motif dial and Oyster case' },
+
+                // Citizen Women's (8 products)
+                { name: 'Citizen Eco-Drive Silhouette Crystal', brand: 'Citizen', gender: 'female', price: 295, sku: 'CTZ-W-001', image: 'citizen-silhouette-crystal.jpg', description: 'Elegant watch with crystal accents and light-powered movement' },
+                { name: 'Citizen Eco-Drive Corso', brand: 'Citizen', gender: 'female', price: 275, sku: 'CTZ-W-002', image: 'citizen-corso.jpg', description: 'Classic design with mother-of-pearl dial and date function' },
+                { name: 'Citizen Eco-Drive Stella', brand: 'Citizen', gender: 'female', price: 350, sku: 'CTZ-W-003', image: 'citizen-stella.jpg', description: 'Feminine watch with diamond markers and two-tone bracelet' },
+                { name: 'Citizen Eco-Drive Primo', brand: 'Citizen', gender: 'female', price: 325, sku: 'CTZ-W-004', image: 'citizen-primo.jpg', description: 'Contemporary design with ceramic bezel and solar technology' },
+                { name: 'Citizen Eco-Drive Chandler', brand: 'Citizen', gender: 'female', price: 285, sku: 'CTZ-W-005', image: 'citizen-chandler.jpg', description: 'Minimalist watch with slim case and leather strap' },
+                { name: 'Citizen Eco-Drive Axiom', brand: 'Citizen', gender: 'female', price: 310, sku: 'CTZ-W-006', image: 'citizen-axiom.jpg', description: 'Modern elegance with Roman numerals and date display' },
+                { name: 'Citizen Eco-Drive Armonia', brand: 'Citizen', gender: 'female', price: 395, sku: 'CTZ-W-007', image: 'citizen-armonia.jpg', description: 'Luxurious design with diamond bezel and mother-of-pearl dial' },
+                { name: 'Citizen Eco-Drive Vesa', brand: 'Citizen', gender: 'female', price: 265, sku: 'CTZ-W-008', image: 'citizen-vesa.jpg', description: 'Sporty elegance with chronograph function and solar power' },
+
+                // Rado Women's (8 products)
+                { name: 'Rado True Thinline', brand: 'Rado', gender: 'female', price: 1950, sku: 'RAD-W-001', image: 'rado-true-thinline.jpg', description: 'Ultra-slim ceramic watch with high-tech scratch-resistant materials' },
+                { name: 'Rado Coupole Classic', brand: 'Rado', gender: 'female', price: 1850, sku: 'RAD-W-002', image: 'rado-coupole-classic.jpg', description: 'Elegant watch with domed sapphire crystal and ceramic case' },
+                { name: 'Rado HyperChrome Diamonds', brand: 'Rado', gender: 'female', price: 3200, sku: 'RAD-W-003', image: 'rado-hyperchrome-diamonds.jpg', description: 'Luxurious automatic with diamond markers and ceramic bracelet' },
+                { name: 'Rado Sintra', brand: 'Rado', gender: 'female', price: 2800, sku: 'RAD-W-004', image: 'rado-sintra.jpg', description: 'Sleek rectangular watch with high-tech ceramic and mother-of-pearl' },
+                { name: 'Rado Centrix Open Heart', brand: 'Rado', gender: 'female', price: 2450, sku: 'RAD-W-005', image: 'rado-centrix-open-heart.jpg', description: 'Elegant watch with open heart dial revealing the balance wheel' },
+                { name: 'Rado Florence Diamonds', brand: 'Rado', gender: 'female', price: 2950, sku: 'RAD-W-006', image: 'rado-florence-diamonds.jpg', description: 'Classic design with diamond bezel and Roman numeral markers' },
+                { name: 'Rado True Jubile', brand: 'Rado', gender: 'female', price: 3100, sku: 'RAD-W-007', image: 'rado-true-jubile.jpg', description: 'Celebratory edition with diamond indexes and ceramic case' },
+                { name: 'Rado DiaMaster Open Heart', brand: 'Rado', gender: 'female', price: 3650, sku: 'RAD-W-008', image: 'rado-dia-master-open-heart.jpg', description: 'Skeleton automatic with exhibition caseback and ceramic construction' },
+
+                // Hublot Women's (8 products)
+                { name: 'Hublot Big Bang One Click', brand: 'Hublot', gender: 'female', price: 16800, sku: 'HUB-W-001', image: 'hublot-big-bang-one-click.jpg', description: 'Interchangeable strap system with diamond bezel and ceramic case' },
+                { name: 'Hublot Classic Fusion 33mm', brand: 'Hublot', gender: 'female', price: 9200, sku: 'HUB-W-002', image: 'hublot-classic-fusion-33.jpg', description: 'Elegant automatic with diamond markers and titanium case' },
+                { name: 'Hublot Spirit of Big Bang 32mm', brand: 'Hublot', gender: 'female', price: 19500, sku: 'HUB-W-003', image: 'hublot-spirit-of-big-bang-32.jpg', description: 'Barrel-shaped chronograph with diamond-set bezel' },
+                { name: 'Hublot Big Bang Caviar', brand: 'Hublot', gender: 'female', price: 28500, sku: 'HUB-W-004', image: 'hublot-big-bang-caviar.jpg', description: 'Ultra-luxurious with full pavé diamond case and bracelet' },
+                { name: 'Hublot Classic Fusion Orlinski', brand: 'Hublot', gender: 'female', price: 14500, sku: 'HUB-W-005', image: 'hublot-orlinski.jpg', description: 'Artistic design with faceted case and diamond accents' },
+                { name: 'Hublot Big Bang Tutti Frutti', brand: 'Hublot', gender: 'female', price: 32500, sku: 'HUB-W-006', image: 'hublot-tutti-frutti.jpg', description: 'Colorful gem-set watch with sapphire, ruby, and tsavorite' },
+                { name: 'Hublot Classic Fusion Aerofusion Moonphase', brand: 'Hublot', gender: 'female', price: 18500, sku: 'HUB-W-007', image: 'hublot-aerofusion-moonphase.jpg', description: 'Skeleton dial with moonphase complication and diamond bezel' },
+                { name: 'Hublot Big Bang Integral Ceramic', brand: 'Hublot', gender: 'female', price: 24500, sku: 'HUB-W-008', image: 'hublot-integral-ceramic.jpg', description: 'First women\'s Big Bang with fully integrated ceramic bracelet' },
+
+                // Omega Women's (8 products)
+                { name: 'Omega Constellation', brand: 'Omega', gender: 'female', price: 6800, sku: 'OMG-W-001', image: 'omega-constellation.jpg', description: 'Iconic design with \'griffes\' and diamond-set bezel' },
+                { name: 'Omega De Ville Prestige', brand: 'Omega', gender: 'female', price: 5200, sku: 'OMG-W-002', image: 'omega-de-ville-prestige.jpg', description: 'Elegant dress watch with diamond markers and Co-Axial movement' },
+                { name: 'Omega Seamaster Aqua Terra 34mm', brand: 'Omega', gender: 'female', price: 5800, sku: 'OMG-W-003', image: 'omega-aqua-terra-34.jpg', description: 'Versatile watch with teak-pattern dial and 150m water resistance' },
+                { name: 'Omega Ladymatic', brand: 'Omega', gender: 'female', price: 7500, sku: 'OMG-W-004', image: 'omega-ladymatic.jpg', description: 'Automatic watch with wave-pattern dial and diamond bezel' },
+                { name: 'Omega Constellation Manhattan', brand: 'Omega', gender: 'female', price: 8200, sku: 'OMG-W-005', image: 'omega-constellation-manhattan.jpg', description: 'Modern interpretation with ceramic bezel and diamond indexes' },
+                { name: 'Omega De Ville Trésor 36mm', brand: 'Omega', gender: 'female', price: 9200, sku: 'OMG-W-006', image: 'omega-tresor-36.jpg', description: 'Elegant dress watch with slim case and Master Chronometer movement' },
+                { name: 'Omega Seamaster Planet Ocean 37.5mm', brand: 'Omega', gender: 'female', price: 6500, sku: 'OMG-W-007', image: 'omega-planet-ocean-37.jpg', description: 'Professional dive watch with ceramic bezel and helium valve' },
+                { name: 'Omega Speedmaster 38mm', brand: 'Omega', gender: 'female', price: 6800, sku: 'OMG-W-008', image: 'omega-speedmaster-38.jpg', description: 'Chronograph with diamond indexes and smaller case size' }
+            ];
+
+            // Combine all products and add IDs
+            const allProducts = [...mensProducts, ...womensProducts];
+            allProducts.forEach((product, index) => {
+                const brandCode = product.brand.substring(0, 3).toUpperCase();
+                const genderCode = product.gender === 'male' ? 'M' : 'W';
+                product.id = `${brandCode}-${genderCode}-${product.sku}-${index}`;
+                products.push(product);
+            });
+
+            return products;
+        }
+
+        // Initialize products from localStorage or create default products
+        function initializeProducts() {
+            let products = JSON.parse(localStorage.getItem('products'));
+            
+            // If no products exist in localStorage, create default products
+            if (!products || products.length === 0) {
+                products = extractAll80Products();
+                localStorage.setItem('products', JSON.stringify(products));
+            }
+            
+            return products;
+        }
+
+        // Update statistics
+        function updateStatistics(products) {
+            const total = products.length;
+            const mens = products.filter(p => p.gender === 'male').length;
+            const womens = products.filter(p => p.gender === 'female').length;
+            const totalValue = products.reduce((sum, product) => sum + product.price, 0);
+            
+            totalProductsEl.textContent = total;
+            mensProductsEl.textContent = mens;
+            womensProductsEl.textContent = womens;
+            totalValueEl.textContent = `$${totalValue.toLocaleString()}`;
+        }
+
+        // Load and display products
+        function loadProducts() {
+            const products = initializeProducts();
+            const searchTerm = searchInput.value.toLowerCase();
+            
+            // Update statistics
+            updateStatistics(products);
+            
+            // Clear table
+            productsTableBody.innerHTML = '';
+            
+            // Filter products based on search term
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                product.brand.toLowerCase().includes(searchTerm) ||
+                product.sku.toLowerCase().includes(searchTerm)
+            );
+            
+            // Render products
+            filteredProducts.forEach(product => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td><img src="images/${product.image}" alt="${product.name}" class="product-image" onerror="this.src='https://via.placeholder.com/80x80?text=No+Image'"></td>
+                    <td>${product.name}</td>
+                    <td>${product.brand}</td>
+                    <td>${product.gender === 'male' ? "Men's" : "Women's"}</td>
+                    <td>$${product.price.toLocaleString()}</td>
+                    <td>${product.sku}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary edit-btn" data-id="${product.id}">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="btn btn-danger delete-btn" data-id="${product.id}">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                productsTableBody.appendChild(row);
+            });
+            
+            // Attach event listeners to edit and delete buttons
+            attachEventListeners();
+        }
+
+        // Import all 80 products from Timepieces page
+        importProductsBtn.addEventListener('click', function() {
+            if (confirm('This will import all 80 products from the Timepieces page. Continue?')) {
+                const extractedProducts = extractAll80Products();
+                localStorage.setItem('products', JSON.stringify(extractedProducts));
+                loadProducts();
+                alert(`Successfully imported ${extractedProducts.length} products!`);
+            }
+        });
+
+        // Attach event listeners to edit and delete buttons
+        function attachEventListeners() {
+            // Edit buttons
+            const editButtons = document.querySelectorAll('.edit-btn');
+            editButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    editProduct(productId);
+                });
+            });
+            
+            // Delete buttons
+            const deleteButtons = document.querySelectorAll('.delete-btn');
+            deleteButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    deleteProduct(productId);
+                });
+            });
+        }
+
+        // Open modal for adding new product
+        addProductBtn.addEventListener('click', () => {
+            modalTitle.textContent = 'Add New Product';
+            productForm.reset();
+            document.getElementById('productId').value = '';
+            imagePreview.style.display = 'none';
+            productModal.style.display = 'flex';
+        });
+
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            productModal.style.display = 'none';
+        });
+
+        cancelBtn.addEventListener('click', () => {
+            productModal.style.display = 'none';
+        });
+
+        // Edit product
+        function editProduct(productId) {
+            const products = JSON.parse(localStorage.getItem('products'));
+            const product = products.find(p => p.id === productId);
+            
+            if (product) {
+                modalTitle.textContent = 'Edit Product';
+                document.getElementById('productId').value = product.id;
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productBrand').value = product.brand;
+                document.getElementById('productGender').value = product.gender;
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productSku').value = product.sku;
+                document.getElementById('productImage').value = product.image;
+                document.getElementById('productDescription').value = product.description;
+                
+                // Show image preview if available
+                if (product.image) {
+                    imagePreview.src = `images/${product.image}`;
+                    imagePreview.style.display = 'block';
+                } else {
+                    imagePreview.style.display = 'none';
+                }
+                
+                productModal.style.display = 'flex';
+            }
+        }
+
+        // Delete product
+        function deleteProduct(productId) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                let products = JSON.parse(localStorage.getItem('products'));
+                products = products.filter(p => p.id !== productId);
+                localStorage.setItem('products', JSON.stringify(products));
+                loadProducts();
+            }
+        }
+
+        // Save product (add or update)
+        productForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const productId = document.getElementById('productId').value;
+            const name = document.getElementById('productName').value;
+            const brand = document.getElementById('productBrand').value;
+            const gender = document.getElementById('productGender').value;
+            const price = parseFloat(document.getElementById('productPrice').value);
+            const sku = document.getElementById('productSku').value;
+            const image = document.getElementById('productImage').value;
+            const description = document.getElementById('productDescription').value;
+            
+            let products = JSON.parse(localStorage.getItem('products'));
+            
+            if (productId) {
+                // Update existing product
+                const index = products.findIndex(p => p.id === productId);
+                if (index !== -1) {
+                    products[index] = {
+                        ...products[index],
+                        name,
+                        brand,
+                        gender,
+                        price,
+                        sku,
+                        image,
+                        description
+                    };
+                }
+            } else {
+                // Add new product
+                const brandCode = brand.substring(0, 3).toUpperCase();
+                const genderCode = gender === 'male' ? 'M' : 'W';
+                const newId = `${brandCode}-${genderCode}-${sku}-${Date.now()}`;
+                
+                const newProduct = {
+                    id: newId,
+                    name,
+                    brand,
+                    gender,
+                    price,
+                    sku,
+                    image,
+                    description
+                };
+                
+                products.push(newProduct);
+            }
+            
+            localStorage.setItem('products', JSON.stringify(products));
+            productModal.style.display = 'none';
+            loadProducts();
+        });
+
+        // Search functionality
+        searchInput.addEventListener('input', loadProducts);
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', loadProducts);
+    </script>
+</body>
+</html>
+</body>
+</html>

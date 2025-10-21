@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | Lévanto Luxury</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --light: #f8f8f8;
+            --gray: #777;
+            --dark-gray: #1a1a1a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--light);
+            background: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        /* Custom Bootstrap Overrides */
+        .btn-gold {
+            background-color: var(--gold);
+            border-color: var(--gold);
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-gold:hover {
+            background-color: #c19b2e;
+            border-color: #c19b2e;
+            color: var(--dark);
+        }
+        
+        .btn-outline-gold {
+            background-color: transparent;
+            border-color: var(--gold);
+            color: var(--gold);
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-outline-gold:hover {
+            background-color: var(--gold);
+            color: var(--dark);
+        }
+        
+        .text-gold {
+            color: var(--gold) !important;
+        }
+        
+        .bg-dark-custom {
+            background-color: var(--dark) !important;
+        }
+        
+        .bg-dark-gray {
+            background-color: var(--dark-gray) !important;
+        }
+        
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--dark);
+            color: var(--light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            flex-shrink: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            margin: 0;
+            padding: 0;
+            flex-grow: 1;
+            justify-content: center;
+        }
+
+        nav ul li a {
+            color: var(--light);
+            font-weight: 400;
+            transition: color 0.3s;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            padding: 0.5rem 0;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            color: var(--gold);
+        }
+
+        nav .icons {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        nav .icons i {
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav .icons i:hover {
+            color: var(--gold);
+        }
+
+        nav .profile {
+            position: relative;
+        }
+
+        nav .profile button {
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        nav .profile button:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* Mobile menu button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 2rem;
+            height: 2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 2rem;
+            height: 0.25rem;
+            background: var(--light);
+            border-radius: 10px;
+            transition: all 0.3s linear;
+            position: relative;
+            transform-origin: 1px;
+        }
+
+        /* Hamburger animation when active */
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg);
+        }
+        
+        /* Order Confirmation Page Styles */
+        .confirmation-page {
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 50px;
+        }
+        
+        .confirmation-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .confirmation-subtitle {
+            font-size: 1.2rem;
+            color: var(--gray);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .confirmation-card {
+            background: var(--dark);
+            border-radius: 8px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .confirmation-icon {
+            font-size: 4rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--gold);
+        }
+        
+        .order-details {
+            background: var(--dark-gray);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .detail-label {
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            color: var(--light);
+            font-weight: 400;
+        }
+        
+        .order-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .order-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 1rem;
+        }
+        
+        .order-item-details {
+            flex: 1;
+        }
+        
+        .order-item-name {
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+        
+        .order-item-sku {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .order-item-price {
+            font-weight: 600;
+            color: var(--gold);
+            min-width: 80px;
+            text-align: right;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .summary-total {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--gold);
+        }
+        
+        .shipping-info {
+            background: var(--dark-gray);
+            border-radius: 6px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .shipping-address {
+            line-height: 1.8;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: center;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .info-card {
+            background: var(--dark-gray);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .info-title {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-confirmed {
+            background-color: rgba(40, 167, 69, 0.2);
+            color: #28a745;
+        }
+        
+        .tracking-number {
+            font-family: monospace;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--dark);
+            padding: 12px 20px;
+            border-radius: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 10000;
+            transition: opacity 0.3s;
+            max-width: 300px;
+            display: none;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 5rem 0 2rem;
+            margin-top: 5rem;
+        }
+        
+        .footer-brand h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-brand p {
+            color: var(--gray);
+            font-size: 1rem;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+        
+        .footer-links h3, .footer-services h3, .footer-contact h3 {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-links h3:after, .footer-services h3:after, .footer-contact h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+        
+        .footer-links ul, .footer-services ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li, .footer-services li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a, .footer-services a {
+            color: var(--gray);
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+        
+        .footer-links a:hover, .footer-services a:hover {
+            color: var(--gold);
+        }
+        
+        .footer-contact p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .footer-contact i {
+            color: var(--gold);
+            width: 20px;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--dark-gray);
+            color: var(--gold);
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 992px) {
+            .confirmation-title {
+                font-size: 2.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                flex-direction: column;
+                background: var(--dark);
+                align-items: center;
+                justify-content: center;
+                transition: all 0.5s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+                z-index: 999;
+                gap: 2.5rem;
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .confirmation-title {
+                font-size: 2rem;
+            }
+            
+            .confirmation-subtitle {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .confirmation-card {
+                padding: 1.5rem;
+            }
+            
+            .footer-content {
+                text-align: center;
+            }
+            
+            .footer-links h3:after, 
+            .footer-services h3:after, 
+            .footer-contact h3:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .confirmation-title {
+                font-size: 1.8rem;
+            }
+            
+            .confirmation-card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <button class="menu-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="logo">Lévanto</div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="timepieces.html">Timepieces</a></li>
+            <li><a href="jewellery.html">Jewellery</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="icons">
+            <i class="fas fa-search"></i>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </a>
+            <i class="fas fa-heart"></i>
+            <div class="profile">
+                <button id="loginBtn">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Order Confirmation Page Content -->
+    <div class="confirmation-page">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="confirmation-card">
+                        <div class="confirmation-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h1 class="confirmation-title">Order Confirmed!</h1>
+                        <p class="confirmation-subtitle">Thank you for your purchase. Your order has been successfully placed.</p>
+                        
+                        <!-- Order Status & Tracking Info -->
+                        <div class="info-grid">
+                            <div class="info-card">
+                                <div class="info-title">Order Status</div>
+                                <div class="status-badge status-confirmed">Confirmed</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-title">Order Number</div>
+                                <div class="tracking-number" id="orderNumber">LV-2023-001245</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-title">Payment Method</div>
+                                <div id="paymentMethodDisplay">Cash on Delivery (COD)</div>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-title">Estimated Delivery</div>
+                                <div id="deliveryDateDisplay">October 20-22, 2023</div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="order-details">
+                                    <h3 class="section-title">Order Details</h3>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Order Number:</span>
+                                        <span class="detail-value" id="orderNumberDetail">LV-2023-001245</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Order Date:</span>
+                                        <span class="detail-value" id="orderDate">October 15, 2023</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Payment Method:</span>
+                                        <span class="detail-value" id="paymentMethod">Cash on Delivery (COD)</span>
+                                    </div>
+                                    <div class="detail-row">
+                                        <span class="detail-label">Estimated Delivery:</span>
+                                        <span class="detail-value" id="deliveryDate">October 20-22, 2023</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="order-details">
+                                    <h3 class="section-title">Order Summary</h3>
+                                    <div id="orderItems">
+                                        <!-- Order items will be dynamically inserted here -->
+                                    </div>
+                                    
+                                    <div class="summary-row">
+                                        <span>Subtotal</span>
+                                        <span id="subtotal">$0.00</span>
+                                    </div>
+                                    
+                                    <div class="summary-row">
+                                        <span>Shipping</span>
+                                        <span id="shipping">FREE</span>
+                                    </div>
+                                    
+                                    <div class="summary-row">
+                                        <span>Tax</span>
+                                        <span id="tax">$0.00</span>
+                                    </div>
+                                    
+                                    <div class="summary-row summary-total">
+                                        <span>Total</span>
+                                        <span id="total">$0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="shipping-info">
+                            <h3 class="section-title">Customer & Shipping Information</h3>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h4>Customer Details</h4>
+                                    <div class="shipping-address" id="customerDetails">
+                                        <!-- Customer details will be dynamically inserted here -->
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h4>Shipping Address</h4>
+                                    <div class="shipping-address" id="shippingAddress">
+                                        <!-- Shipping address will be dynamically inserted here -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h4>Billing Address</h4>
+                                    <div class="shipping-address" id="billingAddress">
+                                        <!-- Billing address will be dynamically inserted here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <a href="timepieces.html" class="btn btn-gold">Continue Shopping</a>
+                            <a href="timepieces.html" class="btn btn-outline-gold">Browse More Products</a>
+                            <button class="btn btn-outline-gold" id="downloadReceiptBtn">
+                                <i class="fas fa-download me-2"></i>Download Receipt
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-brand">
+                        <h2>Lévanto</h2>
+                        <p>Crafting timeless artificial jewellery and luxury timepieces for the modern connoisseur.</p>
+                        <div class="social-icons">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-pinterest"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="home.html">Home</a></li>
+                            <li><a href="timepieces.html">Timepieces</a></li>
+                            <li><a href="jewellery.html">Jewellery</a></li>
+                            <li><a href="about.html">About Us</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="footer-services">
+                        <h3>Customer Service</h3>
+                        <ul>
+                            <li><a href="#">Track Order</a></li>
+                            <li><a href="#">Shipping Policy</a></li>
+                            <li><a href="#">Returns & Exchanges</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="footer-contact">
+                        <h3>Contact Info</h3>
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, Premium District, City</p>
+                        <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-envelope"></i> info@levantoluxury.com</p>
+                        <p><i class="fas fa-clock"></i> Mon-Fri: 9AM - 6PM</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Lévanto Luxury. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Order Confirmation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get order details from localStorage
+            function getOrderDetails() {
+                const orderData = localStorage.getItem('currentOrder');
+                
+                if (!orderData) {
+                    // If no order data found, redirect to home page
+                    window.location.href = 'index.html';
+                    return null;
+                }
+                
+                return JSON.parse(orderData);
+            }
+
+            // Update cart count in navbar
+            function updateCartCount() {
+                // Since the order is placed, cart should be empty
+                document.querySelector('.cart-count').textContent = '0';
+            }
+
+            // Format address for display
+            function formatAddress(addressObj) {
+                if (addressObj === 'same') {
+                    return 'Same as shipping address';
+                }
+                
+                let address = `${addressObj.street}`;
+                if (addressObj.apartment) {
+                    address += `, ${addressObj.apartment}`;
+                }
+                address += `<br>${addressObj.city}, ${addressObj.state} ${addressObj.postalCode}`;
+                address += `<br>${addressObj.country}`;
+                
+                return address;
+            }
+
+            // Populate order details
+            function populateOrderDetails() {
+                const orderDetails = getOrderDetails();
+                
+                if (!orderDetails) return;
+                
+                // Generate order number and date
+                const orderNumber = 'LV-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+                const orderDate = new Date().toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                const deliveryDate = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric' 
+                }) + ' - ' + new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toLocaleDateString('en-US', { 
+                    month: 'long', 
+                    day: 'numeric' 
+                });
+                
+                // Order information
+                document.getElementById('orderNumber').textContent = orderNumber;
+                document.getElementById('orderNumberDetail').textContent = orderNumber;
+                document.getElementById('orderDate').textContent = orderDate;
+                document.getElementById('paymentMethod').textContent = orderDetails.paymentMethod;
+                document.getElementById('paymentMethodDisplay').textContent = orderDetails.paymentMethod;
+                document.getElementById('deliveryDate').textContent = deliveryDate;
+                document.getElementById('deliveryDateDisplay').textContent = deliveryDate;
+                
+                // Order summary
+                document.getElementById('subtotal').textContent = '$' + orderDetails.subtotal.toFixed(2);
+                document.getElementById('tax').textContent = '$' + orderDetails.tax.toFixed(2);
+                document.getElementById('shipping').textContent = orderDetails.shipping === 0 ? 'FREE' : '$' + orderDetails.shipping.toFixed(2);
+                document.getElementById('total').textContent = '$' + orderDetails.total.toFixed(2);
+                
+                // Order items
+                const orderItemsContainer = document.getElementById('orderItems');
+                orderItemsContainer.innerHTML = '';
+                
+                orderDetails.items.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    const orderItemHTML = `
+                        <div class="order-item">
+                            <img src="${item.image}" alt="${item.name}" class="order-item-image">
+                            <div class="order-item-details">
+                                <div class="order-item-name">${item.name}</div>
+                                <div class="order-item-sku">Qty: ${item.quantity}</div>
+                            </div>
+                            <div class="order-item-price">$${itemTotal.toFixed(2)}</div>
+                        </div>
+                    `;
+                    orderItemsContainer.innerHTML += orderItemHTML;
+                });
+                
+                // Customer details
+                const customerDetailsContainer = document.getElementById('customerDetails');
+                customerDetailsContainer.innerHTML = `
+                    <p><strong>${orderDetails.firstName} ${orderDetails.lastName}</strong></p>
+                    <p>${orderDetails.email}</p>
+                    <p>${orderDetails.phone}</p>
+                `;
+                
+                // Shipping address
+                const shippingAddressContainer = document.getElementById('shippingAddress');
+                shippingAddressContainer.innerHTML = formatAddress(orderDetails.shippingAddress);
+                
+                // Billing address
+                const billingAddressContainer = document.getElementById('billingAddress');
+                billingAddressContainer.innerHTML = formatAddress(orderDetails.billingAddress);
+            }
+            
+            // Show toast notification
+            function showToast(message) {
+                const toast = document.getElementById('toast');
+                toast.textContent = message;
+                toast.style.display = 'block';
+                
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 3000);
+            }
+            
+            // Download receipt functionality
+            function setupReceiptDownload() {
+                document.getElementById('downloadReceiptBtn').addEventListener('click', function() {
+                    // In a real implementation, this would generate a PDF receipt
+                    // For demo purposes, we'll just show a toast message
+                    showToast('Receipt download started. Thank you for your purchase!');
+                    
+                    // Simulate download delay
+                    setTimeout(() => {
+                        // Create a simple text receipt (in a real app, this would be a PDF)
+                        const orderDetails = getOrderDetails();
+                        const orderNumber = document.getElementById('orderNumber').textContent;
+                        
+                        let receiptContent = `LÉVANTO LUXURY - ORDER RECEIPT\n`;
+                        receiptContent += `================================\n\n`;
+                        receiptContent += `Order Number: ${orderNumber}\n`;
+                        receiptContent += `Order Date: ${new Date().toLocaleDateString()}\n\n`;
+                        receiptContent += `Customer: ${orderDetails.firstName} ${orderDetails.lastName}\n`;
+                        receiptContent += `Email: ${orderDetails.email}\n`;
+                        receiptContent += `Phone: ${orderDetails.phone}\n\n`;
+                        receiptContent += `ITEMS:\n`;
+                        
+                        orderDetails.items.forEach(item => {
+                            receiptContent += `- ${item.name} (Qty: ${item.quantity}) - $${(item.price * item.quantity).toFixed(2)}\n`;
+                        });
+                        
+                        receiptContent += `\nSUBTOTAL: $${orderDetails.subtotal.toFixed(2)}\n`;
+                        receiptContent += `TAX: $${orderDetails.tax.toFixed(2)}\n`;
+                        receiptContent += `SHIPPING: ${orderDetails.shipping === 0 ? 'FREE' : '$' + orderDetails.shipping.toFixed(2)}\n`;
+                        receiptContent += `TOTAL: $${orderDetails.total.toFixed(2)}\n\n`;
+                        receiptContent += `Payment Method: ${orderDetails.paymentMethod}\n\n`;
+                        receiptContent += `Thank you for your purchase!\n`;
+                        receiptContent += `Lévanto Luxury - Crafting Timeless Elegance`;
+                        
+                        // Create a blob and download link
+                        const blob = new Blob([receiptContent], { type: 'text/plain' });
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = `receipt-${orderNumber}.txt`;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                    }, 1000);
+                });
+            }
+            
+            // Setup mobile menu
+            function setupMobileMenu() {
+                const menuToggle = document.querySelector('.menu-toggle');
+                const navMenu = document.querySelector('nav ul');
+                
+                if (menuToggle) {
+                    menuToggle.addEventListener('click', function() {
+                        this.classList.toggle('active');
+                        navMenu.classList.toggle('active');
+                    });
+                }
+                
+                // Close menu when clicking on a link
+                const navLinks = document.querySelectorAll('nav ul li a');
+                navLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        navMenu.classList.remove('active');
+                        menuToggle.classList.remove('active');
+                    });
+                });
+            }
+            
+            // Initialize order confirmation page
+            function initOrderConfirmation() {
+                updateCartCount();
+                populateOrderDetails();
+                setupReceiptDownload();
+                setupMobileMenu();
+            }
+            
+            // Start the order confirmation process
+            initOrderConfirmation();
+        });
+    </script>
+</body>
+</html>

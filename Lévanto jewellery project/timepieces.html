@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lévanto Timepieces | Luxury Watches</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --light: #f8f8f8;
+            --gray: #777;
+            --dark-gray: #1a1a1a;
+        }
+        * {
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--light);
+            background: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a { 
+            text-decoration: none; 
+            color: inherit; 
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--dark);
+            color: var(--light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+        }
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 2rem;
+            height: 2rem;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+        .menu-toggle span {
+            width: 2rem;
+            height: 0.25rem;
+            background: var(--light);
+            border-radius: 10px;
+            transition: all 0.3s linear;
+            position: relative;
+            transform-origin: 1px;
+        }
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg);
+        }
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg);
+        }
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1px;
+            z-index: 1002;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+        nav ul li a {
+            color: var(--light);
+            font-weight: 400;
+            transition: color 0.3s;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        nav ul li a:hover {
+            color: var(--gold);
+        }
+        nav .icons {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        nav .icons i {
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+        nav .icons i:hover {
+            color: var(--gold);
+        }
+        nav .profile {
+            position: relative;
+        }
+        nav .profile button {
+            background: none;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        nav .profile button:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        /* Page Header */
+        .page-header {
+            height: 40vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('image/watch-banner.jpg') center/cover no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            color: var(--light);
+            position: relative;
+        }
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 1rem;
+        }
+        .page-header h1 {
+            font-size: 3rem;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+        .page-header p { 
+            font-size: 1.2rem; 
+            margin-bottom: 2rem; 
+            color: var(--light);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 10%;
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: var(--dark);
+            padding: 2rem 10%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .filter-tab {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.7rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .filter-tab:hover, .filter-tab.active {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gold);
+        }
+
+        .grid {
+            display: grid;
+            gap: 2.5rem;
+        }
+        .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+        .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+        .card {
+            background: var(--dark);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        .card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .card:hover img {
+            transform: scale(1.05);
+        }
+        .card-body { padding: 1.8rem; text-align: center; }
+        .card-body h3 { 
+            margin-bottom: 0.8rem; 
+            font-family: 'Playfair Display', serif; 
+            color: var(--gold);
+            font-size: 1.4rem;
+        }
+        .card-body p { 
+            color: var(--gray); 
+            font-size: 0.95rem; 
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+        }
+        .card-body .specs {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        .card-body .sku {
+            color: var(--gray);
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .card-body .price {
+            color: var(--gold);
+            font-weight: 500;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .card-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .card-actions button {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+        .btn-cart {
+            background: transparent;
+            border: 1px solid var(--gold) !important;
+            color: var(--gold);
+        }
+        .btn-cart:hover {
+            background: var(--gold);
+            color: var(--dark);
+        }
+        .btn-buy {
+            background: var(--gold);
+            color: var(--dark);
+        }
+        .btn-buy:hover {
+            background: #c19b2e;
+        }
+
+        /* Cart Notification */
+        .cart-notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: var(--dark);
+            color: var(--light);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border-left: 4px solid var(--gold);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s ease;
+            max-width: 300px;
+        }
+        .cart-notification.show {
+            transform: translateX(0);
+        }
+        .cart-notification-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .cart-notification img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        .cart-notification-text h4 {
+            color: var(--gold);
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .cart-notification-text p {
+            font-size: 0.9rem;
+            color: var(--light);
+        }
+
+        /* No Return Notice */
+        .no-return-notice {
+            background: var(--dark);
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--gold);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .no-return-notice h4 {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+        }
+        .no-return-notice p {
+            color: var(--light);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 5rem 10% 2rem;
+            margin-top: 5rem;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-brand {
+            margin-bottom: 1.5rem;
+        }
+        .footer-brand h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        .footer-brand p {
+            color: var(--gray);
+            font-size: 1rem;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+        .footer-links h3, .footer-services h3, .footer-contact h3 {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        .footer-links h3:after, .footer-services h3:after, .footer-contact h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--gold);
+        }
+        .footer-links ul, .footer-services ul {
+            list-style: none;
+        }
+        .footer-links li, .footer-services li {
+            margin-bottom: 0.8rem;
+        }
+        .footer-links a, .footer-services a {
+            color: var(--gray);
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+        .footer-links a:hover, .footer-services a:hover {
+            color: var(--gold);
+        }
+        .footer-contact p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .footer-contact i {
+            color: var(--gold);
+            width: 20px;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--dark-gray);
+            color: var(--gold);
+            transition: all 0.3s;
+        }
+        .social-icons a:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            section {
+                padding: 4rem 8%;
+            }
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            .filter-section {
+                padding: 2rem 8%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            /* Mobile Navigation */
+            nav {
+                padding: 1rem;
+            }
+            
+            .menu-toggle {
+                display: flex;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                flex-direction: column;
+                background: var(--dark);
+                align-items: center;
+                justify-content: center;
+                transition: all 0.5s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+                z-index: 999;
+                gap: 2.5rem;
+            }
+            
+            nav ul.active {
+                right: 0;
+            }
+            
+            nav .icons i {
+                display: none;
+            }
+            
+            nav .profile button {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 3rem 5%;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .filter-section {
+                padding: 1.5rem 5%;
+            }
+            
+            .filter-tabs {
+                gap: 0.5rem;
+            }
+            
+            .filter-tab {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .footer-links h3:after, 
+            .footer-services h3:after, 
+            .footer-contact h3:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-brand p {
+                max-width: 100%;
+            }
+
+            .card-actions {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .card-actions button {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            nav .logo {
+                font-size: 1.5rem;
+            }
+            
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .card-body {
+                padding: 1.2rem;
+            }
+            
+            .card-body h3 {
+                font-size: 1.2rem;
+            }
+            
+            .footer-content {
+                gap: 1.5rem;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+            
+            nav .profile button {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .page-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            nav .logo {
+                font-size: 1.3rem;
+            }
+            
+            nav ul {
+                width: 85%;
+            }
+
+            .filter-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-tab {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav>
+        <button class="menu-toggle" aria-label="Toggle navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="logo">Lévanto</div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="timepieces.html" class="active">Timepieces</a></li>
+            <li><a href="jewellery.html">Jewellery</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <div class="icons">
+            <i class="fas fa-search"></i>
+            <a href="cart.html" class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </a>
+            <i class="fas fa-heart"></i>
+            <div class="profile">
+                <button id="loginBtn">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Notification -->
+    <div class="cart-notification" id="cartNotification">
+        <div class="cart-notification-content">
+            <img id="notificationImage" src="" alt="Product">
+            <div class="cart-notification-text">
+                <h4 id="notificationTitle">Product Added</h4>
+                <p id="notificationMessage">Item has been added to your cart</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header" data-aos="fade-down" data-aos-duration="1000">
+        <div class="page-header-content">
+            <h1>Exquisite Timepieces Collection</h1>
+            <p>Discover our curated selection of luxury watches for men and women, crafted with precision and elegance.</p>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All Products</button>
+            <button class="filter-tab" data-filter="Rolex">Rolex</button>
+            <button class="filter-tab" data-filter="Citizen">Citizen</button>
+            <button class="filter-tab" data-filter="Rado">Rado</button>
+            <button class="filter-tab" data-filter="Hublot">Hublot</button>
+            <button class="filter-tab" data-filter="Omega">Omega</button>
+        </div>
+    </div>
+
+    <!-- Men's Timepieces -->
+<section>
+    <h2 class="section-title" data-aos="fade-up" data-aos-duration="1000">Men's Collection</h2>
+    <div class="grid grid-3">
+        <!-- Rolex Men's - 8 products -->
+        <div class="card" data-brand="Rolex" data-gender="male" data-aos="fade-up" data-aos-duration="800">
+            <img src="image/Rolex Submariner.jpg" alt="Rolex Submariner">
+            <div class="card-body">
+                <h3>Rolex Submariner</h3>
+                <p class="specs">Iconic dive watch with 300m water resistance and ceramic bezel</p>
+                <span class="sku">SKU: RLX-M-001</span>
+                <span class="price">$8,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-M-001-1" data-name="Rolex Submariner" data-price="8500" data-image="image/Rolex Submariner.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" data-brand="Rolex" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <img src="image/Rolex GMT-Master II.jpg" alt="Rolex GMT-Master II">
+            <div class="card-body">
+                <h3>Rolex GMT-Master II</h3>
+                <p class="specs">Dual timezone watch with 24-hour bezel for global travelers</p>
+                <span class="sku">SKU: RLX-M-002</span>
+                <span class="price">$10,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-M-002-1" data-name="Rolex GMT-Master II" data-price="10800" data-image="image/Rolex GMT-Master II.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" data-brand="Rolex" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <img src="image/Rolex Daytona.jpg" alt="Rolex Daytona">
+            <div class="card-body">
+                <h3>Rolex Daytona</h3>
+                <p class="specs">Legendary chronograph built for professional racing drivers</p>
+                <span class="sku">SKU: RLX-M-003</span>
+                <span class="price">$13,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-M-003-1" data-name="Rolex Daytona" data-price="13500" data-image="image/Rolex Daytona.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rolex" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <img src="image/Rolex Yacht-Master.jpg" alt="Rolex Yacht-Master">
+            <div class="card-body">
+                <h3>Rolex Yacht-Master</h3>
+                <p class="specs">Nautical-inspired timepiece with bidirectional rotatable bezel</p>
+                <span class="sku">SKU: RLX-M-004</span>
+                <span class="price">$11,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-M-004-1" data-name="Rolex Yacht-Master" data-price="11200" data-image="image/Rolex Yacht-Master.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" data-brand="Rolex" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <img src="image/Rolex Explorer II.jpg" alt="Rolex Explorer II">
+            <div class="card-body">
+                <h3>Rolex Explorer II</h3>
+                <p class="specs">Robust watch with 24-hour display for cave explorers</p>
+                <span class="sku">SKU: RLX-M-005</span>
+                <span class="price">$8,950</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-M-005-1" data-name="Rolex Explorer II" data-price="8950" data-image="image/Rolex Explorer II.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rolex" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+            <img src="image/Rolex Sea-Dweller.jpg" alt="Rolex Sea-Dweller">
+            <div class="card-body">
+                <h3>Rolex Sea-Dweller</h3>
+                <p class="specs">Professional dive watch with helium escape valve for saturation diving</p>
+                <span class="sku">SKU: RLX-M-006</span>
+                <span class="price">$12,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-M-006-1" data-name="Rolex Sea-Dweller" data-price="12800" data-image="image/Rolex Sea-Dweller.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rolex" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+            <img src="image/Rolex Day-Date 40.jpg" alt="Rolex Day-Date 40">
+            <div class="card-body">
+                <h3>Rolex Day-Date 40</h3>
+                <p class="specs">Designed for scientists with antimagnetic protection up to 1,000 gauss</p>
+                <span class="sku">SKU: RLX-M-007</span>
+                <span class="price">$8,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-M-007-1" data-name="Rolex Day-Date 40" data-price="8200" data-image="image/Rolex Day-Date 40.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rolex" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
+            <img src="image/Rolex Air-King.jpg" alt="Rolex Air-King">
+            <div class="card-body">
+                <h3>Rolex Air-King</h3>
+                <p class="specs">Tribute to aviation pioneers with distinctive black dial</p>
+                <span class="sku">SKU: RLX-M-008</span>
+                <span class="price">$7,400</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-M-008-1" data-name="Rolex Air-King" data-price="7400" data-image="image/Rolex Air-King.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Citizen Men's - 8 products -->
+        <div class="card" data-brand="Citizen" data-gender="male" data-aos="fade-up" data-aos-duration="800">
+            <img src="image/Citizen Eco-Drive Promaster Diver.jpg" alt="Citizen Eco-Drive Promaster Diver">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Promaster Diver</h3>
+                <p class="specs">Professional dive watch powered by light with 200m water resistance</p>
+                <span class="sku">SKU: CTZ-M-001</span>
+                <span class="price">$350</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-M-001-1" data-name="Citizen Eco-Drive Promaster Diver" data-price="350" data-image="image/Citizen Eco-Drive Promaster Diver.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" data-brand="Citizen" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <img src="image/Citizen Eco-Drive Nighthawk.jpg" alt="Citizen Eco-Drive Nighthawk">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Nighthawk</h3>
+                <p class="specs">Aviation-inspired chronograph with slide-rule bezel for calculations</p>
+                <span class="sku">SKU: CTZ-M-002</span>
+                <span class="price">$425</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-M-002-1" data-name="Citizen Eco-Drive Nighthawk" data-price="425" data-image="image/Citizen Eco-Drive Nighthawk.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <img src="image/Citizen Eco-Drive Chronograph.jpg" alt="Citizen Eco-Drive Chronograph">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Chronograph</h3>
+                <p class="specs">Precision timing with multiple sub-dials and solar-powered movement</p>
+                <span class="sku">SKU: CTZ-M-003</span>
+                <span class="price">$375</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-M-003-1" data-name="Citizen Eco-Drive Chronograph" data-price="375" data-image="image/Citizen Eco-Drive Chronograph.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <img src="image/Citizen Eco-Drive Promaster Navihawk.jpg" alt="Citizen Eco-Drive Promaster Navihawk">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Promaster Navihawk</h3>
+                <p class="specs">Advanced aviation watch with world time and slide-rule functions</p>
+                <span class="sku">SKU: CTZ-M-004</span>
+                <span class="price">$495</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-M-004-1" data-name="Citizen Eco-Drive Promaster Navihawk" data-price="495" data-image="image/Citizen Eco-Drive Promaster Navihawk.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <img src="image/Citizen Eco-Drive Garrison.jpg" alt="Citizen Eco-Drive Garrison">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Garrison</h3>
+                <p class="specs">Rugged field watch with durable construction and clear legibility</p>
+                <span class="sku">SKU: CTZ-M-005</span>
+                <span class="price">$285</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-M-005-1" data-name="Citizen Eco-Drive Garrison" data-price="285" data-image="image/Citizen Eco-Drive Garrison.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+            <img src="image/Citizen Eco-Drive Brycen.jpg" alt="Citizen Eco-Drive Brycen">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Brycen</h3>
+                <p class="specs">Modern chronograph with tachymeter and date display</p>
+                <span class="sku">SKU: CTZ-M-006</span>
+                <span class="price">$325</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-M-006-1" data-name="Citizen Eco-Drive Brycen" data-price="325" data-image="image/Citizen Eco-Drive Brycen.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+            <img src="image/Citizen Eco-Drive Avion.jpg" alt="Citizen Eco-Drive Avion">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Avion</h3>
+                <p class="specs">Premium titanium watch with radio-controlled timekeeping</p>
+                <span class="sku">SKU: CTZ-M-007</span>
+                <span class="price">$650</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-M-007-1" data-name="Citizen Eco-Drive Avion" data-price="650" data-image="image/Citizen Eco-Drive Avion.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
+            <img src="image/Citizen Eco-Drive Titanium Perpetual Calendar.jpg" alt="Citizen Eco-Drive Titanium Perpetual Calendar">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Satellite Wave</h3>
+                <p class="specs">Advanced GPS timekeeping with worldwide timezone coverage</p>
+                <span class="sku">SKU: CTZ-M-008</span>
+                <span class="price">$1,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-M-008-1" data-name="Citizen Eco-Drive Titanium Perpetual Calendar" data-price="1200" data-image="image/citizen-satellite-wave.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rado Men's - 8 products -->
+        <div class="card" data-brand="Rado" data-gender="male" data-aos="fade-up" data-aos-duration="800">
+            <img src="image/Rado Captain Cook.jpg" alt="Rado Captain Cook">
+            <div class="card-body">
+                <h3>Rado Captain Cook</h3>
+                <p class="specs">Vintage-inspired dive watch with high-tech ceramic bezel</p>
+                <span class="sku">SKU: RAD-M-001</span>
+                <span class="price">$2,100</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-M-001-1" data-name="Rado Captain Cook" data-price="2100" data-image="image/Rado Captain Cook.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <img src="image/Rado HyperChrome.jpg" alt="Rado HyperChrome">
+            <div class="card-body">
+                <h3>Rado HyperChrome</h3>
+                <p class="specs">Modern automatic watch with scratch-resistant ceramic case</p>
+                <span class="sku">SKU: RAD-M-002</span>
+                <span class="price">$1,850</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-M-002-1" data-name="Rado HyperChrome" data-price="1850" data-image="image/Rado HyperChrome.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <img src="image/Rado D-Star.jpg" alt="Rado D-Star">
+            <div class="card-body">
+                <h3>Rado D-Star</h3>
+                <p class="specs">Elegant automatic with power reserve indicator and ceramic bracelet</p>
+                <span class="sku">SKU: RAD-M-003</span>
+                <span class="price">$2,300</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-M-003-1" data-name="Rado D-Star" data-price="2300" data-image="image/Rado D-Star.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <img src="image/Rado True Square.jpg" alt="Rado True Square">
+            <div class="card-body">
+                <h3>Rado True Square</h3>
+                <p class="specs">Innovative square watch with high-tech ceramic construction</p>
+                <span class="sku">SKU: RAD-M-004</span>
+                <span class="price">$2,600</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-M-004-1" data-name="Rado True Square" data-price="2600" data-image="image/Rado True Square.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <img src="image/Rado Sintra.jpg" alt="Rado Sintra">
+            <div class="card-body">
+                <h3>Rado Sintra</h3>
+                <p class="specs">Classic automatic with mother-of-pearl dial and ceramic bezel</p>
+                <span class="sku">SKU: RAD-M-005</span>
+                <span class="price">$1,950</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-M-005-1" data-name="Rado Sintra" data-price="1950" data-image="image/Rado Sintra.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+            <img src="image/Rado Ceramica.jpg" alt="Rado Ceramica">
+            <div class="card-body">
+                <h3>Rado Florence</h3>
+                <p class="specs">Elegant dress watch with Roman numerals and sapphire crystal</p>
+                <span class="sku">SKU: RAD-M-006</span>
+                <span class="price">$1,750</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-M-006-1" data-name="Rado Florence" data-price="1750" data-image="image/rado-florence.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+            <img src="image/Rado Coupole Classic.jpg" alt="Rado Coupole">
+            <div class="card-body">
+                <h3>Rado Coupole</h3>
+                <p class="specs">Slim classic watch with domed sapphire crystal and ceramic case</p>
+                <span class="sku">SKU: RAD-M-007</span>
+                <span class="price">$1,650</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-M-007-1" data-name="Rado Coupole" data-price="1650" data-image="image/Rado Coupole Classic.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
+            <img src="image/Rado Sintra.jpg" alt="Rado DiaMaster">
+            <div class="card-body">
+                <h3>Rado DiaMaster</h3>
+                <p class="specs">Skeleton automatic with exhibition caseback and ceramic construction</p>
+                <span class="sku">SKU: RAD-M-008</span>
+                <span class="price">$3,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-M-008-1" data-name="Rado DiaMaster" data-price="3200" data-image="image/rado-dia-master.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hublot Men's - 8 products -->
+        <div class="card" data-brand="Hublot" data-gender="male" data-aos="fade-up" data-aos-duration="800">
+            <img src="image/hublot-big-bang.jpg" alt="Hublot Big Bang">
+            <div class="card-body">
+                <h3>Hublot Big Bang</h3>
+                <p class="specs">Iconic chronograph with "fusion" of materials and skeleton dial</p>
+                <span class="sku">SKU: HUB-M-001</span>
+                <span class="price">$18,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-M-001-1" data-name="Hublot Big Bang" data-price="18500" data-image="image/hublot-big-bang.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <img src="image/hublot-classic-fusion.jpg" alt="Hublot Classic Fusion">
+            <div class="card-body">
+                <h3>Hublot Classic Fusion</h3>
+                <p class="specs">Elegant automatic with titanium case and minimalist design</p>
+                <span class="sku">SKU: HUB-M-002</span>
+                <span class="price">$8,900</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-M-002-1" data-name="Hublot Classic Fusion" data-price="8900" data-image="image/hublot-classic-fusion.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <img src="image/hublot-spirit-of-big-bang.jpg" alt="Hublot Spirit of Big Bang">
+            <div class="card-body">
+                <h3>Hublot Spirit of Big Bang</h3>
+                <p class="specs">Barrel-shaped chronograph with skeleton movement and carbon case</p>
+                <span class="sku">SKU: HUB-M-003</span>
+                <span class="price">$22,000</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-M-003-1" data-name="Hublot Spirit of Big Bang" data-price="22000" data-image="image/hublot-spirit-of-big-bang.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <img src="image/hublot-meca-10.jpg" alt="Hublot Big Bang Meca-10">
+            <div class="card-body">
+                <h3>Hublot Big Bang Meca-10</h3>
+                <p class="specs">Innovative movement with 10-day power reserve indicator</p>
+                <span class="sku">SKU: HUB-M-004</span>
+                <span class="price">$25,000</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-M-004-1" data-name="Hublot Big Bang Meca-10" data-price="25000" data-image="image/hublot-meca-10.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <img src="image/hublot-mp-05.jpg" alt="Hublot MP-05 LaFerrari">
+            <div class="card-body">
+                <h3>Hublot MP-05 LaFerrari</h3>
+                <p class="specs">Extraordinary watch with 50-day power reserve and 11 barrels</p>
+                <span class="sku">SKU: HUB-M-005</span>
+                <span class="price">$300,000</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-M-005-1" data-name="Hublot MP-05 LaFerrari" data-price="300000" data-image="image/hublot-mp-05.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+            <img src="image/hublot-tourbillon.jpg" alt="Hublot Big Bang Tourbillon">
+            <div class="card-body">
+                <h3>Hublot Big Bang Tourbillon</h3>
+                <p class="specs">Exquisite tourbillon movement with sapphire case and skeleton dial</p>
+                <span class="sku">SKU: HUB-M-006</span>
+                <span class="price">$120,000</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-M-006-1" data-name="Hublot Big Bang Tourbillon" data-price="120000" data-image="image/hublot-tourbillon.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+            <img src="image/hublot-aero.jpg" alt="Hublot Big Bang Aero Bang">
+            <div class="card-body">
+                <h3>Hublot Big Bang Aero Bang</h3>
+                <p class="specs">Skeleton chronograph with lightweight titanium construction</p>
+                <span class="sku">SKU: HUB-M-007</span>
+                <span class="price">$28,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-M-007-1" data-name="Hublot Big Bang Aero Bang" data-price="28500" data-image="image/hublot-aero.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
+            <img src="image/hublot-king-gold.jpg" alt="Hublot Big Bang King Gold">
+            <div class="card-body">
+                <h3>Hublot Big Bang King Gold</h3>
+                <p class="specs">Luxurious chronograph with 18k red gold case and rubber strap</p>
+                <span class="sku">SKU: HUB-M-008</span>
+                <span class="price">$42,000</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-M-008-1" data-name="Hublot Big Bang King Gold" data-price="42000" data-image="image/hublot-king-gold.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Omega Men's - 8 products -->
+        <div class="card" data-brand="Omega" data-gender="male" data-aos="fade-up" data-aos-duration="800">
+            <img src="image/omega-speedmaster.jpg" alt="Omega Speedmaster Professional">
+            <div class="card-body">
+                <h3>Omega Speedmaster Professional</h3>
+                <p class="specs">Legendary "Moonwatch" worn by NASA astronauts on lunar missions</p>
+                <span class="sku">SKU: OM-M-001</span>
+                <span class="price">$6,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-M-001-1" data-name="Omega Speedmaster Professional" data-price="6500" data-image="image/omega-speedmaster.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <img src="image/omega-seamaster.jpg" alt="Omega Seamaster Diver 300M">
+            <div class="card-body">
+                <h3>Omega Seamaster Diver 300M</h3>
+                <p class="specs">Iconic dive watch with helium escape valve and wave-pattern dial</p>
+                <span class="sku">SKU: OM-M-002</span>
+                <span class="price">$5,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-M-002-1" data-name="Omega Seamaster Diver 300M" data-price="5200" data-image="image/omega-seamaster.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <img src="image/omega-seamaster-aqua.jpg" alt="Omega Seamaster Aqua Terra">
+            <div class="card-body">
+                <h3>Omega Seamaster Aqua Terra</h3>
+                <p class="specs">Versatile watch with teak-pattern dial and magnetic resistance</p>
+                <span class="sku">SKU: OM-M-003</span>
+                <span class="price">$5,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-M-003-1" data-name="Omega Seamaster Aqua Terra" data-price="5800" data-image="image/omega-seamaster-aqua.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <img src="image/omega-constellation.jpg" alt="Omega Constellation">
+            <div class="card-body">
+                <h3>Omega Constellation</h3>
+                <p class="specs">Elegant dress watch with iconic "griffes" and observatory medallion</p>
+                <span class="sku">SKU: OM-M-004</span>
+                <span class="price">$7,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-M-004-1" data-name="Omega Constellation" data-price="7200" data-image="image/omega-constellation.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <img src="image/omega-de-ville.jpg" alt="Omega De Ville Prestige">
+            <div class="card-body">
+                <h3>Omega De Ville Prestige</h3>
+                <p class="specs">Classic dress watch with Roman numerals and co-axial movement</p>
+                <span class="sku">SKU: OM-M-005</span>
+                <span class="price">$4,900</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-M-005-1" data-name="Omega De Ville Prestige" data-price="4900" data-image="image/omega-de-ville.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+            <img src="image/omega-planet-ocean.jpg" alt="Omega Seamaster Planet Ocean">
+            <div class="card-body">
+                <h3>Omega Seamaster Planet Ocean</h3>
+                <p class="specs">Professional dive watch with 600m water resistance and helium valve</p>
+                <span class="sku">SKU: OM-M-006</span>
+                <span class="price">$6,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-M-006-1" data-name="Omega Seamaster Planet Ocean" data-price="6800" data-image="image/omega-planet-ocean.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+            <img src="image/omega-railmaster.jpg" alt="Omega Railmaster">
+            <div class="card-body">
+                <h3>Omega Railmaster</h3>
+                <p class="specs">Antimagnetic watch originally designed for railway workers</p>
+                <span class="sku">SKU: OM-M-007</span>
+                <span class="price">$5,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-M-007-1" data-name="Omega Railmaster" data-price="5500" data-image="image/omega-railmaster.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="male" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
+            <img src="image/omega-globemaster.jpg" alt="Omega Globemaster">
+            <div class="card-body">
+                <h3>Omega Globemaster</h3>
+                <p class="specs">Master Chronometer with pie-pan dial and fluted bezel</p>
+                <span class="sku">SKU: OM-M-008</span>
+                <span class="price">$7,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-M-008-1" data-name="Omega Globemaster" data-price="7800" data-image="image/omega-globemaster.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Women's Timepieces -->
+<section>
+    <h2 class="section-title" data-aos="fade-up" data-aos-duration="1000">Women's Collection</h2>
+    <div class="grid grid-3">
+        <!-- Rolex Women's - 8 products -->
+        <div class="card" data-brand="Rolex" data-gender="female" data-aos="fade-up" data-aos-duration="800">
+            <img src="image/rolex-lady-datejust.jpg" alt="Rolex Lady-Datejust">
+            <div class="card-body">
+                <h3>Rolex Lady-Datejust</h3>
+                <p class="specs">Elegant watch with date display and iconic fluted bezel</p>
+                <span class="sku">SKU: RLX-W-001</span>
+                <span class="price">$7,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-W-001-1" data-name="Rolex Lady-Datejust" data-price="7800" data-image="image/rolex-lady-datejust.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" data-brand="Rolex" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <img src="image/rolex-pearlmaster.jpg" alt="Rolex Pearlmaster">
+            <div class="card-body">
+                <h3>Rolex Pearlmaster</h3>
+                <p class="specs">Ultra-luxurious watch with gem-set bezel and pear-shaped links</p>
+                <span class="sku">SKU: RLX-W-002</span>
+                <span class="price">$35,000</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-W-002-1" data-name="Rolex Pearlmaster" data-price="35000" data-image="image/rolex-pearlmaster.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" data-brand="Rolex" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <img src="image/rolex-datejust.jpg" alt="Rolex Datejust 31">
+            <div class="card-body">
+                <h3>Rolex Datejust 31</h3>
+                <p class="specs">Classic watch with diamond-set bezel and mother-of-pearl dial</p>
+                <span class="sku">SKU: RLX-W-003</span>
+                <span class="price">$12,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-W-003-1" data-name="Rolex Datejust 31" data-price="12500" data-image="image/rolex-datejust.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rolex" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <img src="image/rolex-oyster-perpetual.jpg" alt="Rolex Oyster Perpetual">
+            <div class="card-body">
+                <h3>Rolex Oyster Perpetual</h3>
+                <p class="specs">Timeless design with vibrant dial colors and Oystersteel case</p>
+                <span class="sku">SKU: RLX-W-004</span>
+                <span class="price">$5,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-W-004-1" data-name="Rolex Oyster Perpetual" data-price="5800" data-image="image/rolex-oyster-perpetual.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" data-brand="Rolex" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <img src="image/rolex-yacht-master-lady.jpg" alt="Rolex Yacht-Master 37">
+            <div class="card-body">
+                <h3>Rolex Yacht-Master 37</h3>
+                <p class="specs">Sporty elegance with Everose gold case and Oysterflex bracelet</p>
+                <span class="sku">SKU: RLX-W-005</span>
+                <span class="price">$18,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-W-005-1" data-name="Rolex Yacht-Master 37" data-price="18500" data-image="image/rolex-yacht-master-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rolex" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+            <img src="image/rolex-cellini.jpg" alt="Rolex Cellini">
+            <div class="card-body">
+                <h3>Rolex Cellini</h3>
+                <p class="specs">Ultra-elegant dress watch with classic round case and leather strap</p>
+                <span class="sku">SKU: RLX-W-006</span>
+                <span class="price">$16,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-W-006-1" data-name="Rolex Cellini" data-price="16200" data-image="image/rolex-cellini.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rolex" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+            <img src="image/rolex-datejust-pearl.jpg" alt="Rolex Datejust Pearlmaster">
+            <div class="card-body">
+                <h3>Rolex Datejust Pearlmaster</h3>
+                <p class="specs">Ultra-luxurious with gem-set lugs and concealed clasp</p>
+                <span class="sku">SKU: RLX-W-007</span>
+                <span class="price">$42,000</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-W-007-1" data-name="Rolex Datejust Pearlmaster" data-price="42000" data-image="image/rolex-datejust-pearl.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rolex" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
+            <img src="image/rolex-lady-oyster.jpg" alt="Rolex Lady Oyster Perpetual">
+            <div class="card-body">
+                <h3>Rolex Lady Oyster Perpetual</h3>
+                <p class="specs">Smaller size with colorful dials and precision chronometer movement</p>
+                <span class="sku">SKU: RLX-W-008</span>
+                <span class="price">$5,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RLX-W-008-1" data-name="Rolex Lady Oyster Perpetual" data-price="5500" data-image="image/rolex-lady-oyster.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Citizen Women's - 8 products -->
+        <div class="card" data-brand="Citizen" data-gender="female" data-aos="fade-up" data-aos-duration="800">
+            <img src="image/citizen-ecodrive-women.jpg" alt="Citizen Eco-Drive Women's">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Women's</h3>
+                <p class="specs">Elegant solar-powered watch with mother-of-pearl dial</p>
+                <span class="sku">SKU: CTZ-W-001</span>
+                <span class="price">$275</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-W-001-1" data-name="Citizen Eco-Drive Women's" data-price="275" data-image="image/citizen-ecodrive-women.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card" data-brand="Citizen" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <img src="image/citizen-corso.jpg" alt="Citizen Eco-Drive Corso">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Corso</h3>
+                <p class="specs">Slim dress watch with diamond markers and two-tone bracelet</p>
+                <span class="sku">SKU: CTZ-W-002</span>
+                <span class="price">$395</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-W-002-1" data-name="Citizen Eco-Drive Corso" data-price="395" data-image="image/citizen-corso.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <img src="image/citizen-paradigm.jpg" alt="Citizen Eco-Drive Paradigm">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Paradigm</h3>
+                <p class="specs">Contemporary design with Swarovski crystal accents</p>
+                <span class="sku">SKU: CTZ-W-003</span>
+                <span class="price">$325</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-W-003-1" data-name="Citizen Eco-Drive Paradigm" data-price="325" data-image="image/citizen-paradigm.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <img src="image/citizen-silhouette.jpg" alt="Citizen Eco-Drive Silhouette">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Silhouette</h3>
+                <p class="specs">Ultra-slim profile with minimalist design and leather strap</p>
+                <span class="sku">SKU: CTZ-W-004</span>
+                <span class="price">$285</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-W-004-1" data-name="Citizen Eco-Drive Silhouette" data-price="285" data-image="image/citizen-silhouette.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <img src="image/citizen-arianna.jpg" alt="Citizen Eco-Drive Arianna">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Arianna</h3>
+                <p class="specs">Elegant watch with floral-pattern dial and rose gold accents</p>
+                <span class="sku">SKU: CTZ-W-005</span>
+                <span class="price">$350</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-W-005-1" data-name="Citizen Eco-Drive Arianna" data-price="350" data-image="image/citizen-arianna.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+            <img src="image/citizen-chandler.jpg" alt="Citizen Eco-Drive Chandler">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Chandler</h3>
+                <p class="specs">Classic design with Roman numerals and date function</p>
+                <span class="sku">SKU: CTZ-W-006</span>
+                <span class="price">$310</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-W-006-1" data-name="Citizen Eco-Drive Chandler" data-price="310" data-image="image/citizen-chandler.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+            <img src="image/citizen-lydia.jpg" alt="Citizen Eco-Drive Lydia">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Lydia</h3>
+                <p class="specs">Diamond-accented bezel with mother-of-pearl dial and date window</p>
+                <span class="sku">SKU: CTZ-W-007</span>
+                <span class="price">$420</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-W-007-1" data-name="Citizen Eco-Drive Lydia" data-price="420" data-image="image/citizen-lydia.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Citizen" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
+            <img src="image/citizen-ecodrive-mini.jpg" alt="Citizen Eco-Drive Mini">
+            <div class="card-body">
+                <h3>Citizen Eco-Drive Mini</h3>
+                <p class="specs">Petite size with colorful dial options and comfortable leather strap</p>
+                <span class="sku">SKU: CTZ-W-008</span>
+                <span class="price">$240</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="CTZ-W-008-1" data-name="Citizen Eco-Drive Mini" data-price="240" data-image="image/citizen-ecodrive-mini.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rado Women's - 8 products -->
+        <div class="card" data-brand="Rado" data-gender="female" data-aos="fade-up" data-aos-duration="800">
+            <img src="image/rado-true-thinline.jpg" alt="Rado True Thinline">
+            <div class="card-body">
+                <h3>Rado True Thinline</h3>
+                <p class="specs">Ultra-slim ceramic watch available in various colors</p>
+                <span class="sku">SKU: RAD-W-001</span>
+                <span class="price">$2,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-W-001-1" data-name="Rado True Thinline" data-price="2800" data-image="image/rado-true-thinline.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <img src="image/rado-ceramica.jpg" alt="Rado Ceramica">
+            <div class="card-body">
+                <h3>Rado Ceramica</h3>
+                <p class="specs">Iconic square case with integrated ceramic bracelet</p>
+                <span class="sku">SKU: RAD-W-002</span>
+                <span class="price">$3,100</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-W-002-1" data-name="Rado Ceramica" data-price="3100" data-image="image/rado-ceramica.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <img src="image/rado-diamaster-lady.jpg" alt="Rado DiaMaster Lady">
+            <div class="card-body">
+                <h3>Rado DiaMaster Lady</h3>
+                <p class="specs">Automatic movement with diamond markers and ceramic case</p>
+                <span class="sku">SKU: RAD-W-003</span>
+                <span class="price">$4,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-W-003-1" data-name="Rado DiaMaster Lady" data-price="4200" data-image="image/rado-diamaster-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <img src="image/rado-hyperchrome-lady.jpg" alt="Rado HyperChrome Lady">
+            <div class="card-body">
+                <h3>Rado HyperChrome Lady</h3>
+                <p class="specs">Automatic with mother-of-pearl dial and diamond-set bezel</p>
+                <span class="sku">SKU: RAD-W-004</span>
+                <span class="price">$3,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-W-004-1" data-name="Rado HyperChrome Lady" data-price="3500" data-image="image/rado-hyperchrome-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <img src="image/rado-coupole-lady.jpg" alt="Rado Coupole Lady">
+            <div class="card-body">
+                <h3>Rado Coupole Lady</h3>
+                <p class="specs">Slim design with domed sapphire crystal and ceramic case</p>
+                <span class="sku">SKU: RAD-W-005</span>
+                <span class="price">$2,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-W-005-1" data-name="Rado Coupole Lady" data-price="2200" data-image="image/rado-coupole-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+            <img src="image/rado-florence-lady.jpg" alt="Rado Florence Lady">
+            <div class="card-body">
+                <h3>Rado Florence Lady</h3>
+                <p class="specs">Elegant watch with Roman numerals and high-tech ceramic</p>
+                <span class="sku">SKU: RAD-W-006</span>
+                <span class="price">$2,100</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-W-006-1" data-name="Rado Florence Lady" data-price="2100" data-image="image/rado-florence-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+            <img src="image/rado-centrix-lady.jpg" alt="Rado Centrix Lady">
+            <div class="card-body">
+                <h3>Rado Centrix Lady</h3>
+                <p class="specs">Automatic with power reserve and diamond hour markers</p>
+                <span class="sku">SKU: RAD-W-007</span>
+                <span class="price">$2,900</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-W-007-1" data-name="Rado Centrix Lady" data-price="2900" data-image="image/rado-centrix-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Rado" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
+            <img src="image/rado-sintra.jpg" alt="Rado Sintra">
+            <div class="card-body">
+                <h3>Rado Sintra</h3>
+                <p class="specs">Rectangular case with integrated bracelet and diamond accents</p>
+                <span class="sku">SKU: RAD-W-008</span>
+                <span class="price">$3,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="RAD-W-008-1" data-name="Rado Sintra" data-price="3800" data-image="image/rado-sintra.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hublot Women's - 8 products -->
+        <div class="card" data-brand="Hublot" data-gender="female" data-aos="fade-up" data-aos-duration="800">
+            <img src="image/hublot-big-bang-lady.jpg" alt="Hublot Big Bang One Click">
+            <div class="card-body">
+                <h3>Hublot Big Bang One Click</h3>
+                <p class="specs">Interchangeable strap system with diamond-set bezel</p>
+                <span class="sku">SKU: HUB-W-001</span>
+                <span class="price">$19,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-W-001-1" data-name="Hublot Big Bang One Click" data-price="19800" data-image="image/hublot-big-bang-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <img src="image/hublot-classic-fusion-lady.jpg" alt="Hublot Classic Fusion Lady">
+            <div class="card-body">
+                <h3>Hublot Classic Fusion Lady</h3>
+                <p class="specs">Ultra-thin automatic with diamond bezel and mother-of-pearl dial</p>
+                <span class="sku">SKU: HUB-W-002</span>
+                <span class="price">$12,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-W-002-1" data-name="Hublot Classic Fusion Lady" data-price="12500" data-image="image/hublot-classic-fusion-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <img src="image/hublot-spirit-lady.jpg" alt="Hublot Spirit of Big Bang Lady">
+            <div class="card-body">
+                <h3>Hublot Spirit of Big Bang Lady</h3>
+                <p class="specs">Barrel-shaped chronograph with diamond-set case and bezel</p>
+                <span class="sku">SKU: HUB-W-003</span>
+                <span class="price">$28,000</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-W-003-1" data-name="Hublot Spirit of Big Bang Lady" data-price="28000" data-image="image/hublot-spirit-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <img src="image/hublot-big-bang-33.jpg" alt="Hublot Big Bang 33mm">
+            <div class="card-body">
+                <h3>Hublot Big Bang 33mm</h3>
+                <p class="specs">Smaller version of the iconic Big Bang with quartz movement</p>
+                <span class="sku">SKU: HUB-W-004</span>
+                <span class="price">$9,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-W-004-1" data-name="Hublot Big Bang 33mm" data-price="9800" data-image="image/hublot-big-bang-33.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <img src="image/hublot-big-bang-jewelry.jpg" alt="Hublot Big Bang Jewelry">
+            <div class="card-body">
+                <h3>Hublot Big Bang Jewelry</h3>
+                <p class="specs">Fully paved with diamonds including case, bezel, and dial</p>
+                <span class="sku">SKU: HUB-W-005</span>
+                <span class="price">$85,000</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-W-005-1" data-name="Hublot Big Bang Jewelry" data-price="85000" data-image="image/hublot-big-bang-jewelry.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+            <img src="image/hublot-classic-fusion-orlinski.jpg" alt="Hublot Classic Fusion Orlinski">
+            <div class="card-body">
+                <h3>Hublot Classic Fusion Orlinski</h3>
+                <p class="specs">Faceted case design inspired by contemporary art</p>
+                <span class="sku">SKU: HUB-W-006</span>
+                <span class="price">$16,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-W-006-1" data-name="Hublot Classic Fusion Orlinski" data-price="16200" data-image="image/hublot-classic-fusion-orlinski.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+            <img src="image/hublot-big-bang-unico.jpg" alt="Hublot Big Bang Unico Sapphire">
+            <div class="card-body">
+                <h3>Hublot Big Bang Unico Sapphire</h3>
+                <p class="specs">Transparent sapphire case revealing the Unico movement</p>
+                <span class="sku">SKU: HUB-W-007</span>
+                <span class="price">$62,000</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-W-007-1" data-name="Hublot Big Bang Unico Sapphire" data-price="62000" data-image="image/hublot-big-bang-unico.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Hublot" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
+            <img src="image/hublot-big-bang-38.jpg" alt="Hublot Big Bang 38mm">
+            <div class="card-body">
+                <h3>Hublot Big Bang 38mm</h3>
+                <p class="specs">Midsize automatic with sunray dial and ceramic bezel</p>
+                <span class="sku">SKU: HUB-W-008</span>
+                <span class="price">$14,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="HUB-W-008-1" data-name="Hublot Big Bang 38mm" data-price="14500" data-image="image/hublot-big-bang-38.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Omega Women's - 8 products -->
+        <div class="card" data-brand="Omega" data-gender="female" data-aos="fade-up" data-aos-duration="800">
+            <img src="image/omega-constellation-lady.jpg" alt="Omega Constellation Lady">
+            <div class="card-body">
+                <h3>Omega Constellation Lady</h3>
+                <p class="specs">Iconic design with diamond-set bezel and mother-of-pearl dial</p>
+                <span class="sku">SKU: OM-W-001</span>
+                <span class="price">$8,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-W-001-1" data-name="Omega Constellation Lady" data-price="8500" data-image="image/omega-constellation-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="100">
+            <img src="image/omega-de-ville-lady.jpg" alt="Omega De Ville Prestige Lady">
+            <div class="card-body">
+                <h3>Omega De Ville Prestige Lady</h3>
+                <p class="specs">Elegant dress watch with diamond hour markers and leather strap</p>
+                <span class="sku">SKU: OM-W-002</span>
+                <span class="price">$5,600</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-W-002-1" data-name="Omega De Ville Prestige Lady" data-price="5600" data-image="image/omega-de-ville-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="200">
+            <img src="image/omega-seamaster-aqua-lady.jpg" alt="Omega Seamaster Aqua Terra Lady">
+            <div class="card-body">
+                <h3>Omega Seamaster Aqua Terra Lady</h3>
+                <p class="specs">Versatile watch with teak-pattern dial and diamond-set bezel</p>
+                <span class="sku">SKU: OM-W-003</span>
+                <span class="price">$6,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-W-003-1" data-name="Omega Seamaster Aqua Terra Lady" data-price="6800" data-image="image/omega-seamaster-aqua-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+            <img src="image/omega-speedmaster-38.jpg" alt="Omega Speedmaster 38mm">
+            <div class="card-body">
+                <h3>Omega Speedmaster 38mm</h3>
+                <p class="specs">Smaller Speedmaster with diamond bezel and colorful dials</p>
+                <span class="sku">SKU: OM-W-004</span>
+                <span class="price">$7,500</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-W-004-1" data-name="Omega Speedmaster 38mm" data-price="7500" data-image="image/omega-speedmaster-38.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="400">
+            <img src="image/omega-ladymatic.jpg" alt="Omega Ladymatic">
+            <div class="card-body">
+                <h3>Omega Ladymatic</h3>
+                <p class="specs">Automatic with wave-pattern dial and co-axial movement</p>
+                <span class="sku">SKU: OM-W-005</span>
+                <span class="price">$8,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-W-005-1" data-name="Omega Ladymatic" data-price="8200" data-image="image/omega-ladymatic.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="500">
+            <img src="image/omega-tresor.jpg" alt="Omega Tresor">
+            <div class="card-body">
+                <h3>Omega Tresor</h3>
+                <p class="specs">Ultra-slim dress watch with diamond-set lugs and leather strap</p>
+                <span class="sku">SKU: OM-W-006</span>
+                <span class="price">$9,800</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-W-006-1" data-name="Omega Tresor" data-price="9800" data-image="image/omega-tresor.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="600">
+            <img src="image/omega-constellation-globemaster.jpg" alt="Omega Constellation Globemaster">
+            <div class="card-body">
+                <h3>Omega Constellation Globemaster</h3>
+                <p class="specs">Master Chronometer with pie-pan dial and fluted bezel</p>
+                <span class="sku">SKU: OM-W-007</span>
+                <span class="price">$8,900</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-W-007-1" data-name="Omega Constellation Globemaster" data-price="8900" data-image="image/omega-constellation-globemaster.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" data-brand="Omega" data-gender="female" data-aos="fade-up" data-aos-duration="800" data-aos-delay="700">
+            <img src="image/omega-seamaster-diver-lady.jpg" alt="Omega Seamaster Diver 300M Lady">
+            <div class="card-body">
+                <h3>Omega Seamaster Diver 300M Lady</h3>
+                <p class="specs">Professional dive watch with diamond bezel and wave-pattern dial</p>
+                <span class="sku">SKU: OM-W-008</span>
+                <span class="price">$6,200</span>
+                <div class="card-actions">
+                    <button class="btn-cart" data-id="OM-W-008-1" data-name="Omega Seamaster Diver 300M Lady" data-price="6200" data-image="image/omega-seamaster-diver-lady.jpg">Add to Cart</button>
+                    <button class="btn-buy">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- No Return Policy Notice -->
+<section>
+    <div class="no-return-notice" data-aos="fade-up" data-aos-duration="1000">
+        <h4>Important Notice</h4>
+        <p>Due to the luxury nature and high value of our timepieces, all sales are final. We do not accept returns or exchanges unless the product is defective. Each watch undergoes rigorous quality control before shipping to ensure it meets our exacting standards. Please review product details carefully before making your purchase.</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <div class="footer-brand">
+            <h2>Lévanto</h2>
+            <p>Crafting timeless luxury since 1920. Our commitment to excellence and precision has made us a trusted name in luxury timepieces worldwide.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="timepieces.html">Timepieces</a></li>
+                <li><a href="jewellery.html">Jewellery</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+        <div class="footer-services">
+            <h3>Our Services</h3>
+            <ul>
+                <li><a href="#">Watch Repair</a></li>
+                <li><a href="#">Authentication</a></li>
+                <li><a href="#">Customization</a></li>
+                <li><a href="#">Trade-In Program</a></li>
+                <li><a href="#">Warranty</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, New York, NY 10001</p>
+            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            <p><i class="fas fa-envelope"></i> info@levanto.com</p>
+            <p><i class="fas fa-clock"></i> Mon-Sat: 10AM - 7PM, Sun: 12PM - 5PM</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2023 Lévanto Luxury Timepieces. All rights reserved.</p>
+    </div>
+</footer>
+
+ <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Sample product data
+        const timepiecesProducts = [
+            // Men's Rolex
+            { id: "RLX-M-001-1", name: "Rolex Submariner", price: 8500, image: "image/Rolex Submariner.jpg", brand: "Rolex", gender: "male", specs: "Iconic dive watch with 300m water resistance and ceramic bezel", sku: "RLX-M-001" },
+            { id: "RLX-M-002-1", name: "Rolex GMT-Master II", price: 10800, image: "image/rolex-gmt-master.jpg", brand: "Rolex", gender: "male", specs: "Dual timezone watch with 24-hour bezel for global travelers", sku: "RLX-M-002" },
+            { id: "RLX-M-003-1", name: "Rolex Daytona", price: 13500, image: "image/rolex-daytona.jpg", brand: "Rolex", gender: "male", specs: "Legendary chronograph built for professional racing drivers", sku: "RLX-M-003" },
+            { id: "RLX-M-004-1", name: "Rolex Yacht-Master", price: 11200, image: "image/rolex-yacht-master.jpg", brand: "Rolex", gender: "male", specs: "Nautical-inspired timepiece with bidirectional rotatable bezel", sku: "RLX-M-004" },
+            { id: "RLX-M-005-1", name: "Rolex Explorer II", price: 8950, image: "image/rolex-explorer.jpg", brand: "Rolex", gender: "male", specs: "Robust watch with 24-hour display for cave explorers", sku: "RLX-M-005" },
+            { id: "RLX-M-006-1", name: "Rolex Sea-Dweller", price: 12800, image: "image/rolex-sea-dweller.jpg", brand: "Rolex", gender: "male", specs: "Professional dive watch with helium escape valve for saturation diving", sku: "RLX-M-006" },
+            { id: "RLX-M-007-1", name: "Rolex Milgauss", price: 8200, image: "image/rolex-milgauss.jpg", brand: "Rolex", gender: "male", specs: "Designed for scientists with antimagnetic protection up to 1,000 gauss", sku: "RLX-M-007" },
+            { id: "RLX-M-008-1", name: "Rolex Air-King", price: 7400, image: "image/rolex-air-king.jpg", brand: "Rolex", gender: "male", specs: "Tribute to aviation pioneers with distinctive black dial", sku: "RLX-M-008" },
+            
+            // Men's Citizen
+            { id: "CTZ-M-001-1", name: "Citizen Eco-Drive Promaster Diver", price: 350, image: "image/citizen-promaster.jpg", brand: "Citizen", gender: "male", specs: "Professional dive watch powered by light with 200m water resistance", sku: "CTZ-M-001" },
+            { id: "CTZ-M-002-1", name: "Citizen Eco-Drive Nighthawk", price: 425, image: "image/citizen-nighthawk.jpg", brand: "Citizen", gender: "male", specs: "Aviation-inspired chronograph with slide-rule bezel for calculations", sku: "CTZ-M-002" },
+            { id: "CTZ-M-003-1", name: "Citizen Eco-Drive Chronograph", price: 375, image: "image/citizen-chronograph.jpg", brand: "Citizen", gender: "male", specs: "Precision timing with multiple sub-dials and solar-powered movement", sku: "CTZ-M-003" },
+            { id: "CTZ-M-004-1", name: "Citizen Eco-Drive Promaster Navihawk", price: 495, image: "image/citizen-navihawk.jpg", brand: "Citizen", gender: "male", specs: "Advanced aviation watch with world time and slide-rule functions", sku: "CTZ-M-004" },
+            { id: "CTZ-M-005-1", name: "Citizen Eco-Drive Garrison", price: 285, image: "image/citizen-garrison.jpg", brand: "Citizen", gender: "male", specs: "Rugged field watch with durable construction and clear legibility", sku: "CTZ-M-005" },
+            { id: "CTZ-M-006-1", name: "Citizen Eco-Drive Brycen", price: 325, image: "image/citizen-brycen.jpg", brand: "Citizen", gender: "male", specs: "Modern chronograph with tachymeter and date display", sku: "CTZ-M-006" },
+            { id: "CTZ-M-007-1", name: "Citizen Eco-Drive Attesa", price: 650, image: "image/citizen-attesa.jpg", brand: "Citizen", gender: "male", specs: "Premium titanium watch with radio-controlled timekeeping", sku: "CTZ-M-007" },
+            { id: "CTZ-M-008-1", name: "Citizen Eco-Drive Satellite Wave", price: 1200, image: "image/citizen-satellite-wave.jpg", brand: "Citizen", gender: "male", specs: "Advanced GPS timekeeping with worldwide timezone coverage", sku: "CTZ-M-008" },
+            
+            // Men's Rado
+            { id: "RAD-M-001-1", name: "Rado Captain Cook", price: 2100, image: "image/rado-captain-cook.jpg", brand: "Rado", gender: "male", specs: "Vintage-inspired dive watch with high-tech ceramic bezel", sku: "RAD-M-001" },
+            { id: "RAD-M-002-1", name: "Rado HyperChrome", price: 1850, image: "image/rado-hyperchrome.jpg", brand: "Rado", gender: "male", specs: "Modern automatic watch with scratch-resistant ceramic case", sku: "RAD-M-002" },
+            { id: "RAD-M-003-1", name: "Rado D-Star", price: 2300, image: "image/rado-d-star.jpg", brand: "Rado", gender: "male", specs: "Elegant automatic with power reserve indicator and ceramic bracelet", sku: "RAD-M-003" },
+            { id: "RAD-M-004-1", name: "Rado True Square", price: 2600, image: "image/rado-true-square.jpg", brand: "Rado", gender: "male", specs: "Innovative square watch with high-tech ceramic construction", sku: "RAD-M-004" },
+            { id: "RAD-M-005-1", name: "Rado Centrix", price: 1950, image: "image/rado-centrix.jpg", brand: "Rado", gender: "male", specs: "Classic automatic with mother-of-pearl dial and ceramic bezel", sku: "RAD-M-005" },
+            { id: "RAD-M-006-1", name: "Rado Florence", price: 1750, image: "image/rado-florence.jpg", brand: "Rado", gender: "male", specs: "Elegant dress watch with Roman numerals and sapphire crystal", sku: "RAD-M-006" },
+            { id: "RAD-M-007-1", name: "Rado Coupole", price: 1650, image: "image/rado-coupole.jpg", brand: "Rado", gender: "male", specs: "Slim classic watch with domed sapphire crystal and ceramic case", sku: "RAD-M-007" },
+            { id: "RAD-M-008-1", name: "Rado DiaMaster", price: 3200, image: "image/rado-dia-master.jpg", brand: "Rado", gender: "male", specs: "Skeleton automatic with exhibition caseback and ceramic construction", sku: "RAD-M-008" },
+            
+            // Men's Hublot
+            { id: "HUB-M-001-1", name: "Hublot Big Bang", price: 18500, image: "image/hublot-big-bang.jpg", brand: "Hublot", gender: "male", specs: "Iconic chronograph with 'fusion' of materials and skeleton dial", sku: "HUB-M-001" },
+            { id: "HUB-M-002-1", name: "Hublot Classic Fusion", price: 8900, image: "image/hublot-classic-fusion.jpg", brand: "Hublot", gender: "male", specs: "Elegant automatic with titanium case and minimalist design", sku: "HUB-M-002" },
+            { id: "HUB-M-003-1", name: "Hublot Spirit of Big Bang", price: 22000, image: "image/hublot-spirit-of-big-bang.jpg", brand: "Hublot", gender: "male", specs: "Barrel-shaped chronograph with skeleton movement and carbon case", sku: "HUB-M-003" },
+            { id: "HUB-M-004-1", name: "Hublot Big Bang Meca-10", price: 25000, image: "image/hublot-meca-10.jpg", brand: "Hublot", gender: "male", specs: "Innovative movement with 10-day power reserve indicator", sku: "HUB-M-004" },
+            { id: "HUB-M-005-1", name: "Hublot MP-05 LaFerrari", price: 300000, image: "image/hublot-mp-05.jpg", brand: "Hublot", gender: "male", specs: "Extraordinary watch with 50-day power reserve and 11 barrels", sku: "HUB-M-005" },
+            { id: "HUB-M-006-1", name: "Hublot Big Bang Unico", price: 19800, image: "image/hublot-big-bang-unico.jpg", brand: "Hublot", gender: "male", specs: "In-house chronograph movement with flyback function", sku: "HUB-M-006" },
+            { id: "HUB-M-007-1", name: "Hublot Classic Fusion Aerofusion", price: 12500, image: "image/hublot-aerofusion.jpg", brand: "Hublot", gender: "male", specs: "Skeleton chronograph with titanium case and ceramic bezel", sku: "HUB-M-007" },
+            { id: "HUB-M-008-1", name: "Hublot Big Bang Integral", price: 28500, image: "image/hublot-integral.jpg", brand: "Hublot", gender: "male", specs: "First Big Bang with fully integrated ceramic bracelet", sku: "HUB-M-008" },
+            
+            // Men's Omega
+            { id: "OMG-M-001-1", name: "Omega Seamaster Diver 300M", price: 5200, image: "image/omega-seamaster.jpg", brand: "Omega", gender: "male", specs: "Iconic dive watch with helium escape valve and wave-pattern dial", sku: "OMG-M-001" },
+            { id: "OMG-M-002-1", name: "Omega Speedmaster Moonwatch", price: 6300, image: "image/omega-speedmaster.jpg", brand: "Omega", gender: "male", specs: "Legendary chronograph worn on the moon with manual winding", sku: "OMG-M-002" },
+            { id: "OMG-M-003-1", name: "Omega Seamaster Aqua Terra", price: 5800, image: "image/omega-aqua-terra.jpg", brand: "Omega", gender: "male", specs: "Versatile watch with teak-pattern dial and 150m water resistance", sku: "OMG-M-003" },
+            { id: "OMG-M-004-1", name: "Omega Planet Ocean 600M", price: 6500, image: "image/omega-planet-ocean.jpg", brand: "Omega", gender: "male", specs: "Professional dive watch with 600m water resistance and helium valve", sku: "OMG-M-004" },
+            { id: "OMG-M-005-1", name: "Omega Seamaster 300", price: 7500, image: "image/omega-seamaster-300.jpg", brand: "Omega", gender: "male", specs: "Vintage-inspired dive watch with ceramic bezel and Master Chronometer", sku: "OMG-M-005" },
+            { id: "OMG-M-006-1", name: "Omega Globemaster", price: 7200, image: "image/omega-globemaster.jpg", brand: "Omega", gender: "male", specs: "Master Chronometer with pie-pan dial and fluted bezel", sku: "OMG-M-006" },
+            { id: "OMG-M-007-1", name: "Omega De Ville Trésor", price: 8200, image: "image/omega-tresor.jpg", brand: "Omega", gender: "male", specs: "Elegant dress watch with slim case and Master Chronometer movement", sku: "OMG-M-007" },
+            { id: "OMG-M-008-1", name: "Omega Railmaster", price: 5600, image: "image/omega-railmaster.jpg", brand: "Omega", gender: "male", specs: "Antimagnetic watch with denim-pattern dial and vintage styling", sku: "OMG-M-008" },
+            
+            // Women's Rolex
+            { id: "RLX-W-001-1", name: "Rolex Lady-Datejust", price: 9500, image: "image/rolex-lady-datejust.jpg", brand: "Rolex", gender: "female", specs: "Elegant watch with date function and iconic fluted bezel", sku: "RLX-W-001" },
+            { id: "RLX-W-002-1", name: "Rolex Pearlmaster", price: 38500, image: "image/rolex-pearlmaster.jpg", brand: "Rolex", gender: "female", specs: "Ultra-luxurious watch with diamond-set bezel and precious metals", sku: "RLX-W-002" },
+            { id: "RLX-W-003-1", name: "Rolex Oyster Perpetual", price: 5800, image: "image/rolex-oyster-perpetual-w.jpg", brand: "Rolex", gender: "female", specs: "Classic timepiece with vibrant dial colors and Oyster case", sku: "RLX-W-003" },
+            { id: "RLX-W-004-1", name: "Rolex Datejust 31", price: 10200, image: "image/rolex-datejust-31.jpg", brand: "Rolex", gender: "female", specs: "Timeless elegance with Jubilee bracelet and diamond markers", sku: "RLX-W-004" },
+            { id: "RLX-W-005-1", name: "Rolex Yacht-Master 37", price: 11800, image: "image/rolex-yacht-master-w.jpg", brand: "Rolex", gender: "female", specs: "Sporty elegance with Everose gold and Oysterflex bracelet", sku: "RLX-W-005" },
+            { id: "RLX-W-006-1", name: "Rolex Cellini Moonphase", price: 26500, image: "image/rolex-cellini.jpg", brand: "Rolex", gender: "female", specs: "Exquisite dress watch with moonphase complication and leather strap", sku: "RLX-W-006" },
+            { id: "RLX-W-007-1", name: "Rolex Lady-Datejust Pearlmaster", price: 42500, image: "image/rolex-lady-datejust-pearlmaster.jpg", brand: "Rolex", gender: "female", specs: "Ultimate luxury with gem-set bezel and Pearlmaster bracelet", sku: "RLX-W-007" },
+            { id: "RLX-W-008-1", name: "Rolex Datejust 28", price: 8900, image: "image/rolex-datejust-28.jpg", brand: "Rolex", gender: "female", specs: "Perfectly proportioned with floral motif dial and Oyster case", sku: "RLX-W-008" },
+            
+            // Women's Citizen
+            { id: "CTZ-W-001-1", name: "Citizen Eco-Drive Silhouette Crystal", price: 295, image: "image/citizen-silhouette-crystal.jpg", brand: "Citizen", gender: "female", specs: "Elegant watch with crystal accents and light-powered movement", sku: "CTZ-W-001" },
+            { id: "CTZ-W-002-1", name: "Citizen Eco-Drive Corso", price: 275, image: "image/citizen-corso.jpg", brand: "Citizen", gender: "female", specs: "Classic design with mother-of-pearl dial and date function", sku: "CTZ-W-002" },
+            { id: "CTZ-W-003-1", name: "Citizen Eco-Drive Stella", price: 350, image: "image/citizen-stella.jpg", brand: "Citizen", gender: "female", specs: "Feminine watch with diamond markers and two-tone bracelet", sku: "CTZ-W-003" },
+            { id: "CTZ-W-004-1", name: "Citizen Eco-Drive Primo", price: 325, image: "image/citizen-primo.jpg", brand: "Citizen", gender: "female", specs: "Contemporary design with ceramic bezel and solar technology", sku: "CTZ-W-004" },
+            { id: "CTZ-W-005-1", name: "Citizen Eco-Drive Chandler", price: 285, image: "image/citizen-chandler.jpg", brand: "Citizen", gender: "female", specs: "Minimalist watch with slim case and leather strap", sku: "CTZ-W-005" },
+            { id: "CTZ-W-006-1", name: "Citizen Eco-Drive Axiom", price: 310, image: "image/citizen-axiom.jpg", brand: "Citizen", gender: "female", specs: "Modern elegance with Roman numerals and date display", sku: "CTZ-W-006" },
+            { id: "CTZ-W-007-1", name: "Citizen Eco-Drive Armonia", price: 395, image: "image/citizen-armonia.jpg", brand: "Citizen", gender: "female", specs: "Luxurious design with diamond bezel and mother-of-pearl dial", sku: "CTZ-W-007" },
+            { id: "CTZ-W-008-1", name: "Citizen Eco-Drive Vesa", price: 265, image: "image/citizen-vesa.jpg", brand: "Citizen", gender: "female", specs: "Sporty elegance with chronograph function and solar power", sku: "CTZ-W-008" },
+            
+            // Women's Rado
+            { id: "RAD-W-001-1", name: "Rado True Thinline", price: 1950, image: "image/rado-true-thinline.jpg", brand: "Rado", gender: "female", specs: "Ultra-slim ceramic watch with high-tech scratch-resistant materials", sku: "RAD-W-001" },
+            { id: "RAD-W-002-1", name: "Rado Coupole Classic", price: 1850, image: "image/rado-coupole-classic.jpg", brand: "Rado", gender: "female", specs: "Elegant watch with domed sapphire crystal and ceramic case", sku: "RAD-W-002" },
+            { id: "RAD-W-003-1", name: "Rado HyperChrome Diamonds", price: 3200, image: "image/rado-hyperchrome-diamonds.jpg", brand: "Rado", gender: "female", specs: "Luxurious automatic with diamond markers and ceramic bracelet", sku: "RAD-W-003" },
+            { id: "RAD-W-004-1", name: "Rado Sintra", price: 2800, image: "image/rado-sintra.jpg", brand: "Rado", gender: "female", specs: "Sleek rectangular watch with high-tech ceramic and mother-of-pearl", sku: "RAD-W-004" },
+            { id: "RAD-W-005-1", name: "Rado Centrix Open Heart", price: 2450, image: "image/rado-centrix-open-heart.jpg", brand: "Rado", gender: "female", specs: "Elegant watch with open heart dial revealing the balance wheel", sku: "RAD-W-005" },
+            { id: "RAD-W-006-1", name: "Rado Florence Diamonds", price: 2950, image: "image/rado-florence-diamonds.jpg", brand: "Rado", gender: "female", specs: "Classic design with diamond bezel and Roman numeral markers", sku: "RAD-W-006" },
+            { id: "RAD-W-007-1", name: "Rado True Jubile", price: 3100, image: "image/rado-true-jubile.jpg", brand: "Rado", gender: "female", specs: "Celebratory edition with diamond indexes and ceramic case", sku: "RAD-W-007" },
+            { id: "RAD-W-008-1", name: "Rado DiaMaster Open Heart", price: 3650, image: "image/rado-dia-master-open-heart.jpg", brand: "Rado", gender: "female", specs: "Skeleton automatic with exhibition caseback and ceramic construction", sku: "RAD-W-008" },
+            
+            // Women's Hublot
+            { id: "HUB-W-001-1", name: "Hublot Big Bang One Click", price: 16800, image: "image/hublot-big-bang-one-click.jpg", brand: "Hublot", gender: "female", specs: "Interchangeable strap system with diamond bezel and ceramic case", sku: "HUB-W-001" },
+            { id: "HUB-W-002-1", name: "Hublot Classic Fusion 33mm", price: 9200, image: "image/hublot-classic-fusion-33.jpg", brand: "Hublot", gender: "female", specs: "Elegant automatic with diamond markers and titanium case", sku: "HUB-W-002" },
+            { id: "HUB-W-003-1", name: "Hublot Spirit of Big Bang 32mm", price: 19500, image: "image/hublot-spirit-of-big-bang-32.jpg", brand: "Hublot", gender: "female", specs: "Barrel-shaped chronograph with diamond-set bezel", sku: "HUB-W-003" },
+            { id: "HUB-W-004-1", name: "Hublot Big Bang Caviar", price: 28500, image: "image/hublot-big-bang-caviar.jpg", brand: "Hublot", gender: "female", specs: "Ultra-luxurious with full pavé diamond case and bracelet", sku: "HUB-W-004" },
+            { id: "HUB-W-005-1", name: "Hublot Classic Fusion Orlinski", price: 14500, image: "image/hublot-orlinski.jpg", brand: "Hublot", gender: "female", specs: "Artistic design with faceted case and diamond accents", sku: "HUB-W-005" },
+            { id: "HUB-W-006-1", name: "Hublot Big Bang Tutti Frutti", price: 32500, image: "image/hublot-tutti-frutti.jpg", brand: "Hublot", gender: "female", specs: "Colorful gem-set watch with sapphire, ruby, and tsavorite", sku: "HUB-W-006" },
+            { id: "HUB-W-007-1", name: "Hublot Classic Fusion Aerofusion Moonphase", price: 18500, image: "image/hublot-aerofusion-moonphase.jpg", brand: "Hublot", gender: "female", specs: "Skeleton dial with moonphase complication and diamond bezel", sku: "HUB-W-007" },
+            { id: "HUB-W-008-1", name: "Hublot Big Bang Integral Ceramic", price: 24500, image: "image/hublot-integral-ceramic.jpg", brand: "Hublot", gender: "female", specs: "First women's Big Bang with fully integrated ceramic bracelet", sku: "HUB-W-008" },
+            
+            // Women's Omega
+            { id: "OMG-W-001-1", name: "Omega Constellation", price: 6800, image: "image/omega-constellation.jpg", brand: "Omega", gender: "female", specs: "Iconic design with 'griffes' and diamond-set bezel", sku: "OMG-W-001" },
+            { id: "OMG-W-002-1", name: "Omega De Ville Prestige", price: 5200, image: "image/omega-de-ville-prestige.jpg", brand: "Omega", gender: "female", specs: "Elegant dress watch with diamond markers and Co-Axial movement", sku: "OMG-W-002" },
+            { id: "OMG-W-003-1", name: "Omega Seamaster Aqua Terra 34mm", price: 5800, image: "image/omega-aqua-terra-34.jpg", brand: "Omega", gender: "female", specs: "Versatile watch with teak-pattern dial and 150m water resistance", sku: "OMG-W-003" },
+            { id: "OMG-W-004-1", name: "Omega Ladymatic", price: 7500, image: "image/omega-ladymatic.jpg", brand: "Omega", gender: "female", specs: "Automatic watch with wave-pattern dial and diamond bezel", sku: "OMG-W-004" },
+            { id: "OMG-W-005-1", name: "Omega Constellation Manhattan", price: 8200, image: "image/omega-constellation-manhattan.jpg", brand: "Omega", gender: "female", specs: "Modern interpretation with ceramic bezel and diamond indexes", sku: "OMG-W-005" },
+            { id: "OMG-W-006-1", name: "Omega De Ville Trésor 36mm", price: 9200, image: "image/omega-tresor-36.jpg", brand: "Omega", gender: "female", specs: "Elegant dress watch with slim case and Master Chronometer movement", sku: "OMG-W-006" },
+            { id: "OMG-W-007-1", name: "Omega Seamaster Planet Ocean 37.5mm", price: 6500, image: "image/omega-planet-ocean-37.jpg", brand: "Omega", gender: "female", specs: "Professional dive watch with ceramic bezel and helium valve", sku: "OMG-W-007" },
+            { id: "OMG-W-008-1", name: "Omega Speedmaster 38mm", price: 6800, image: "image/omega-speedmaster-38.jpg", brand: "Omega", gender: "female", specs: "Chronograph with diamond indexes and smaller case size", sku: "OMG-W-008" }
+        ];
+
+        // Load timepieces products
+        function loadTimepiecesProducts() {
+            const mensProducts = timepiecesProducts.filter(p => p.gender === 'male');
+            const womensProducts = timepiecesProducts.filter(p => p.gender === 'female');
+
+            // Generate men's products
+            const mensGrid = document.getElementById('mens-grid');
+            if (mensGrid) {
+                mensGrid.innerHTML = '';
+                mensProducts.forEach((product, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.setAttribute('data-aos', 'fade-up');
+                    card.setAttribute('data-aos-delay', (index * 100).toString());
+                    card.setAttribute('data-category', product.brand);
+                    card.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="card-body">
+                            <h3>${product.name}</h3>
+                            <p class="specs">${product.specs}</p>
+                            <span class="sku">SKU: ${product.sku}</span>
+                            <span class="price">$${product.price.toLocaleString()}</span>
+                            <div class="card-actions">
+                                <button class="btn-cart" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}" data-image="${product.image}">Add to Cart</button>
+                                <button class="btn-buy">Buy Now</button>
+                            </div>
+                        </div>
+                    `;
+                    mensGrid.appendChild(card);
+                });
+            }
+
+            // Generate women's products
+            const womensGrid = document.getElementById('womens-grid');
+            if (womensGrid) {
+                womensGrid.innerHTML = '';
+                womensProducts.forEach((product, index) => {
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.setAttribute('data-aos', 'fade-up');
+                    card.setAttribute('data-aos-delay', (index * 100).toString());
+                    card.setAttribute('data-category', product.brand);
+                    card.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="card-body">
+                            <h3>${product.name}</h3>
+                            <p class="specs">${product.specs}</p>
+                            <span class="sku">SKU: ${product.sku}</span>
+                            <span class="price">$${product.price.toLocaleString()}</span>
+                            <div class="card-actions">
+                                <button class="btn-cart" data-id="${product.id}" data-name="${product.name}" data-price="${product.price}" data-image="${product.image}">Add to Cart</button>
+                                <button class="btn-buy">Buy Now</button>
+                            </div>
+                        </div>
+                    `;
+                    womensGrid.appendChild(card);
+                });
+            }
+        }
+
+        // Initialize cart from localStorage or create empty cart
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        updateCartCount();
+
+        // Load products when page loads
+        loadTimepiecesProducts();
+
+        // Mobile menu toggle
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('nav ul');
+        
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // Filter functionality
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const productCards = document.querySelectorAll('.card');
+
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                filterTabs.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                const filterValue = tab.getAttribute('data-filter');
+                
+                // Filter products
+                productCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    
+                    if (filterValue === 'all' || category === filterValue) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Add to Cart functionality
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.classList.contains('btn-cart')) {
+                const productId = e.target.getAttribute('data-id');
+                const productName = e.target.getAttribute('data-name');
+                const productPrice = parseFloat(e.target.getAttribute('data-price'));
+                const productImage = e.target.getAttribute('data-image');
+                
+                // Check if product already exists in cart
+                const existingItem = cart.find(item => item.id === productId);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        id: productId,
+                        name: productName,
+                        price: productPrice,
+                        image: productImage,
+                        quantity: 1
+                    });
+                }
+                
+                // Save cart to localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Update cart count
+                updateCartCount();
+                
+                // Show notification
+                showCartNotification(productName, productImage);
+            }
+        });
+
+        // Update cart count in navbar
+        function updateCartCount() {
+            const cartCount = document.querySelector('.cart-count');
+            let totalItems = 0;
+            
+            cart.forEach(item => {
+                totalItems += item.quantity;
+            });
+            
+            cartCount.textContent = totalItems;
+        }
+
+        // Show cart notification
+        function showCartNotification(productName, productImage) {
+            const notification = document.getElementById('cartNotification');
+            const notificationImage = document.getElementById('notificationImage');
+            const notificationTitle = document.getElementById('notificationTitle');
+            const notificationMessage = document.getElementById('notificationMessage');
+            
+            notificationImage.src = productImage;
+            notificationTitle.textContent = productName;
+            notificationMessage.textContent = 'Added to your cart';
+            
+            notification.classList.add('show');
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Buy Now functionality
+        document.addEventListener('click', function(e) {
+            if (e.target && e.target.classList.contains('btn-buy')) {
+                const btnCart = e.target.parentElement.querySelector('.btn-cart');
+                const productId = btnCart.getAttribute('data-id');
+                const productName = btnCart.getAttribute('data-name');
+                const productPrice = parseFloat(btnCart.getAttribute('data-price'));
+                const productImage = btnCart.getAttribute('data-image');
+                
+                // Clear cart and add only this product
+                cart = [{
+                    id: productId,
+                    name: productName,
+                    price: productPrice,
+                    image: productImage,
+                    quantity: 1
+                }];
+                
+                // Save cart to localStorage
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+                // Redirect to cart page
+                window.location.href = 'cart.html';
+            }
+        });
+
+        // Login button functionality
+        const loginBtn = document.getElementById("loginBtn");
+        let loggedIn = false;
+        loginBtn.addEventListener("click", () => {
+            if (!loggedIn) {
+                const confirmed = confirm("Would you like to login to your Lévanto account?");
+                if (confirmed) {
+                    loginBtn.textContent = "Logout";
+                    loggedIn = true;
+                    alert("Welcome back to Lévanto Timepieces. You're now logged in.");
+                }
+            } else {
+                const confirmed = confirm("Are you sure you want to logout?");
+                if (confirmed) {
+                    loginBtn.textContent = "Login";
+                    loggedIn = false;
+                    alert("You have been successfully logged out.");
+                }
+            }
+        });
+    </script>
+</body>
+</html>

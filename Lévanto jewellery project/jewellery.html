@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lévanto Jewellery | Artificial Luxury Collection</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --dark: #0a0a0a;
+      --light: #f8f8f8;
+      --gray: #777;
+      --dark-gray: #1a1a1a;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Roboto', sans-serif;
+      color: var(--light);
+      background: var(--dark-gray);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    /* Custom Bootstrap Overrides */
+    .btn-gold {
+      background-color: var(--gold);
+      border-color: var(--gold);
+      color: var(--dark);
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .btn-gold:hover {
+      background-color: #c19b2e;
+      border-color: #c19b2e;
+      color: var(--dark);
+    }
+    
+    .btn-outline-gold {
+      background-color: transparent;
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    
+    .btn-outline-gold:hover {
+      background-color: var(--gold);
+      color: var(--dark);
+    }
+    
+    .text-gold {
+      color: var(--gold) !important;
+    }
+    
+    .bg-dark-custom {
+      background-color: var(--dark) !important;
+    }
+    
+    .bg-dark-gray {
+      background-color: var(--dark-gray) !important;
+    }
+    
+    /* Navbar - Updated to match about page */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: var(--dark);
+    color: var(--light);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+nav .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    flex-shrink: 0;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+nav ul li a {
+    color: var(--light);
+    font-weight: 400;
+    transition: color 0.3s;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    padding: 0.5rem 0;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: var(--gold);
+}
+
+nav .icons {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-shrink: 0;
+}
+
+nav .icons i {
+    font-size: 1.2rem;
+    transition: color 0.3s;
+    cursor: pointer;
+}
+
+nav .icons i:hover {
+    color: var(--gold);
+}
+
+nav .profile {
+    position: relative;
+}
+
+nav .profile button {
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 0.5rem 1.2rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+nav .profile button:hover {
+    background: var(--gold);
+    color: var(--dark);
+}
+
+/* Mobile menu button */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 2rem;
+    height: 2rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+}
+
+.menu-toggle span {
+    width: 2rem;
+    height: 0.25rem;
+    background: var(--light);
+    border-radius: 10px;
+    transition: all 0.3s linear;
+    position: relative;
+    transform-origin: 1px;
+}
+
+/* Hamburger animation when active */
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(20px);
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg);
+}
+
+/* Responsive Navbar */
+@media (max-width: 992px) {
+    nav {
+        padding: 1rem;
+    }
+    
+    .menu-toggle {
+        display: flex;
+    }
+    
+    nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 70%;
+        flex-direction: column;
+        background: var(--dark);
+        align-items: center;
+        justify-content: center;
+        transition: all 0.5s ease;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+        z-index: 999;
+        gap: 2.5rem;
+    }
+    
+    nav ul.active {
+        right: 0;
+    }
+    
+    nav .icons i {
+        display: none;
+    }
+    
+    nav .profile button {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    nav .logo {
+        font-size: 1.5rem;
+    }
+    
+    nav .profile button {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.7rem;
+    }
+}
+    
+    /* Page Header */
+    .page-header {
+      height: 50vh;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1599643478517-a313f52a3e6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      color: var(--light);
+      position: relative;
+      margin-top: 10px;
+    }
+    
+    .page-header-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      padding: 0 1rem;
+    }
+    
+    .page-header h1 {
+      font-size: 3rem;
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+      line-height: 1.2;
+    }
+    
+    .page-header p { 
+      font-size: 1.2rem; 
+      margin-bottom: 2rem; 
+      color: var(--light);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    /* Sections */
+    section {
+      padding: 5rem 0;
+    }
+
+    /* Filter Section */
+    .filter-section {
+      background: var(--dark);
+      padding: 2rem 0;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+    
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .filter-tab {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 0.7rem 1.5rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    
+    .filter-tab:hover, .filter-tab.active {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      position: relative;
+      padding-bottom: 1rem;
+    }
+    
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    .grid {
+      display: grid;
+      gap: 2.5rem;
+    }
+    
+    .grid-3 { 
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    }
+    
+    .grid-4 { 
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); 
+    }
+
+    .card {
+      background: var(--dark);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+    
+    .card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    
+    .card:hover img {
+      transform: scale(1.05);
+    }
+    
+    .card-body { 
+      padding: 1.8rem; 
+      text-align: center; 
+    }
+    
+    .card-body h3 { 
+      margin-bottom: 0.8rem; 
+      font-family: 'Playfair Display', serif; 
+      color: var(--gold);
+      font-size: 1.4rem;
+    }
+    
+    .card-body p { 
+      color: var(--gray); 
+      font-size: 0.95rem; 
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+    
+    .card-body .specs {
+      color: var(--gray);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+    
+    .card-body .sku {
+      color: var(--gray);
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    
+    .card-body .price {
+      color: var(--gold);
+      font-weight: 500;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    
+    .card-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+    
+    .card-actions button {
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+    
+    .btn-cart {
+      background: transparent;
+      border: 1px solid var(--gold) !important;
+      color: var(--gold);
+    }
+    
+    .btn-cart:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+    
+    .btn-buy {
+      background: var(--gold);
+      color: var(--dark);
+    }
+    
+    .btn-buy:hover {
+      background: #c19b2e;
+    }
+
+    /* No Return Policy Notice */
+    .no-return-notice {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold);
+      border-radius: 4px;
+      margin: 2rem auto;
+      max-width: 800px;
+    }
+    
+    .no-return-notice h4 {
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .no-return-notice p {
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* Cart Notification */
+    .cart-notification {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: var(--dark);
+      color: var(--light);
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      border-left: 4px solid var(--gold);
+      z-index: 1000;
+      transform: translateX(150%);
+      transition: transform 0.5s ease;
+      max-width: 300px;
+    }
+    
+    .cart-notification.show {
+      transform: translateX(0);
+    }
+    
+    .cart-notification-content {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .cart-notification img {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+    
+    .cart-notification-text h4 {
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+    }
+    
+    .cart-notification-text p {
+      font-size: 0.9rem;
+      color: var(--light);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: var(--light);
+      padding: 5rem 0 2rem;
+      margin-top: 5rem;
+    }
+    
+    .footer-brand h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold);
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .footer-brand p {
+      color: var(--gray);
+      font-size: 1rem;
+      line-height: 1.6;
+      max-width: 300px;
+    }
+    
+    .footer-links h3, .footer-services h3, .footer-contact h3 {
+      color: var(--gold);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+    
+    .footer-links h3:after, .footer-services h3:after, .footer-contact h3:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+    }
+    
+    .footer-links ul, .footer-services ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-links li, .footer-services li {
+      margin-bottom: 0.8rem;
+    }
+    
+    .footer-links a, .footer-services a {
+      color: var(--gray);
+      transition: color 0.3s;
+      font-size: 1rem;
+    }
+    
+    .footer-links a:hover, .footer-services a:hover {
+      color: var(--gold);
+    }
+    
+    .footer-contact p {
+      color: var(--gray);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .footer-contact i {
+      color: var(--gold);
+      width: 20px;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--dark-gray);
+      color: var(--gold);
+      transition: all 0.3s;
+    }
+    
+    .social-icons a:hover {
+      background: var(--gold);
+      color: var(--dark);
+      transform: translateY(-3px);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--gold);
+      color: var(--dark);
+      padding: 12px 20px;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 10000;
+      transition: opacity 0.3s;
+      max-width: 300px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .page-header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .card-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      
+      .card-actions button {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .page-header h1 {
+        font-size: 2rem;
+      }
+      
+      .page-header p {
+        font-size: 1rem;
+      }
+      
+      .section-title {
+        font-size: 1.8rem;
+      }
+      
+      .filter-section {
+        padding: 1.5rem 0;
+      }
+      
+      .filter-tabs {
+        gap: 0.5rem;
+      }
+      
+      .filter-tab {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+      
+      .footer-content {
+        text-align: center;
+      }
+      
+      .footer-links h3:after, 
+      .footer-services h3:after, 
+      .footer-contact h3:after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      
+      .footer-brand p {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .section-title {
+        font-size: 1.6rem;
+      }
+      
+      .card-body {
+        padding: 1.2rem;
+      }
+      
+      .card-body h3 {
+        font-size: 1.2rem;
+      }
+      
+      .social-icons {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .page-header h1 {
+        font-size: 1.6rem;
+      }
+      
+      .section-title {
+        font-size: 1.4rem;
+      }
+      
+      .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-tabs {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .filter-tab {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar - Updated to match about page -->
+<nav>
+    <div class="logo">Lévanto</div>
+    <button class="menu-toggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="timepieces.html">Timepieces</a></li>
+        <li><a href="jewellery.html" class="active">Jewellery</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <div class="icons">
+        <i class="fas fa-search"></i>
+        <a href="cart.html" class="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count">0</span>
+        </a>
+        <i class="fas fa-heart"></i>
+        <div class="profile">
+            <button id="loginBtn">Login</button>
+        </div>
+    </div>
+</nav>
+
+  <!-- Cart Notification -->
+  <div class="cart-notification" id="cartNotification">
+    <div class="cart-notification-content">
+      <img id="notificationImage" src="" alt="Product">
+      <div class="cart-notification-text">
+        <h4 id="notificationTitle">Product Added</h4>
+        <p id="notificationMessage">Item has been added to your cart</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-content" data-aos="fade-up" data-aos-duration="1200">
+      <h1>Exquisite Artificial Jewellery Collection</h1>
+      <p>Discover our curated selection of luxury artificial jewellery, crafted with precision and elegance.</p>
+    </div>
+  </div>
+
+  <!-- No Return Policy Notice -->
+  <div class="container">
+    <div class="no-return-notice" data-aos="fade-up">
+      <h4>Important Notice</h4>
+      <p>Please note: All jewellery items are artificial and sold on a final sale basis. Returns or exchanges are not accepted due to hygiene reasons. Please ensure you're satisfied with your selection before completing your purchase.</p>
+    </div>
+  </div>
+
+  <!-- Filter Section -->
+  <div class="filter-section">
+    <div class="container">
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All Products</button>
+        <button class="filter-tab" data-filter="Necklaces">Necklaces</button>
+        <button class="filter-tab" data-filter="Bracelets">Bracelets</button>
+        <button class="filter-tab" data-filter="Earrings">Earrings</button>
+        <button class="filter-tab" data-filter="Rings">Rings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Necklaces -->
+  <section>
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Necklaces Collection</h2>
+      <div class="grid grid-3" id="necklaces-grid">
+        <!-- Necklace 1 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Necklaces">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Gold Plated Pearl Necklace">
+          <div class="card-body">
+            <h3>Gold Plated Pearl Necklace</h3>
+            <p class="specs">Gold plated chain with artificial pearls, 18-inch length, adjustable clasp</p>
+            <span class="sku">SKU: NKL-001</span>
+            <span class="price">$85</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="NKL-001" data-name="Gold Plated Pearl Necklace" data-price="85" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Necklace 2 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="100" data-category="Necklaces">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Statement Crystal Pendant">
+          <div class="card-body">
+            <h3>Statement Crystal Pendant</h3>
+            <p class="specs">Rhodium plated chain with large crystal pendant, 20-inch length</p>
+            <span class="sku">SKU: NKL-002</span>
+            <span class="price">$95</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="NKL-002" data-name="Statement Crystal Pendant" data-price="95" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Necklace 3 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="200" data-category="Necklaces">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Layered Chain Set">
+          <div class="card-body">
+            <h3>Layered Chain Set</h3>
+            <p class="specs">Set of three gold plated chains, varying lengths from 16-20 inches</p>
+            <span class="sku">SKU: NKL-003</span>
+            <span class="price">$120</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="NKL-003" data-name="Layered Chain Set" data-price="120" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Necklace 4 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="300" data-category="Necklaces">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Geometric Art Deco Necklace">
+          <div class="card-body">
+            <h3>Geometric Art Deco Necklace</h3>
+            <p class="specs">Silver plated geometric design with cubic zirconia accents, 18-inch</p>
+            <span class="sku">SKU: NKL-004</span>
+            <span class="price">$110</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="NKL-004" data-name="Geometric Art Deco Necklace" data-price="110" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Necklace 5 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Necklaces">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Vintage Locket Necklace">
+          <div class="card-body">
+            <h3>Vintage Locket Necklace</h3>
+            <p class="specs">Antique brass finish locket on delicate chain, 20-inch, opens to insert photo</p>
+            <span class="sku">SKU: NKL-005</span>
+            <span class="price">$75</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="NKL-005" data-name="Vintage Locket Necklace" data-price="75" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Necklace 6 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="100" data-category="Necklaces">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Moon Phase Choker">
+          <div class="card-body">
+            <h3>Moon Phase Choker</h3>
+            <p class="specs">Adjustable velvet choker with moon and star charms, gold plated details</p>
+            <span class="sku">SKU: NKL-006</span>
+            <span class="price">$65</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="NKL-006" data-name="Moon Phase Choker" data-price="65" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Necklace 7 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Necklaces">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Vintage Locket Necklace">
+          <div class="card-body">
+            <h3>Vintage Locket Necklace</h3>
+            <p class="specs">Antique brass finish locket on delicate chain, 20-inch, opens to insert photo</p>
+            <span class="sku">SKU: NKL-005</span>
+            <span class="price">$75</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="NKL-005" data-name="Vintage Locket Necklace" data-price="75" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Necklace 8 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Necklaces">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Vintage Locket Necklace">
+          <div class="card-body">
+            <h3>Vintage Locket Necklace</h3>
+            <p class="specs">Antique brass finish locket on delicate chain, 20-inch, opens to insert photo</p>
+            <span class="sku">SKU: NKL-005</span>
+            <span class="price">$75</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="NKL-005" data-name="Vintage Locket Necklace" data-price="75" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bracelets -->
+  <section>
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Bracelets Collection</h2>
+      <div class="grid grid-3" id="bracelets-grid">
+        <!-- Bracelet 1 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Bracelets">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tennis Bracelet">
+          <div class="card-body">
+            <h3>Tennis Bracelet</h3>
+            <p class="specs">Gold plated with cubic zirconia stones, 7-inch length with extender</p>
+            <span class="sku">SKU: BRC-001</span>
+            <span class="price">$90</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="BRC-001" data-name="Tennis Bracelet" data-price="90" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bracelet 2 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="100" data-category="Bracelets">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bangle Set">
+          <div class="card-body">
+            <h3>Bangle Set</h3>
+            <p class="specs">Set of 5 mixed metal bangles, adjustable sizes, stackable design</p>
+            <span class="sku">SKU: BRC-002</span>
+            <span class="price">$70</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="BRC-002" data-name="Bangle Set" data-price="70" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bracelet 3 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="200" data-category="Bracelets">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Charm Bracelet">
+          <div class="card-body">
+            <h3>Charm Bracelet</h3>
+            <p class="specs">Silver plated chain with 5 symbolic charms, adjustable length</p>
+            <span class="sku">SKU: BRC-003</span>
+            <span class="price">$85</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="BRC-003" data-name="Charm Bracelet" data-price="85" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bracelet 4 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="300" data-category="Bracelets">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cuff Bracelet">
+          <div class="card-body">
+            <h3>Geometric Cuff Bracelet</h3>
+            <p class="specs">Open cuff design with geometric pattern, gold plated, adjustable fit</p>
+            <span class="sku">SKU: BRC-004</span>
+            <span class="price">$65</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="BRC-004" data-name="Geometric Cuff Bracelet" data-price="65" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bracelet 5 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Bracelets">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Beaded Bracelet">
+          <div class="card-body">
+            <h3>Beaded Bracelet</h3>
+            <p class="specs">Mixed beads with gold accents, elastic band, one size fits most</p>
+            <span class="sku">SKU: BRC-005</span>
+            <span class="price">$55</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="BRC-005" data-name="Beaded Bracelet" data-price="55" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bracelet 6 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="100" data-category="Bracelets">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Friendship Bracelet">
+          <div class="card-body">
+            <h3>Friendship Bracelet Set</h3>
+            <p class="specs">Set of 3 braided bracelets with silver charms, adjustable knots</p>
+            <span class="sku">SKU: BRC-006</span>
+            <span class="price">$45</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="BRC-006" data-name="Friendship Bracelet Set" data-price="45" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bracelet 7 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Bracelets">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tennis Bracelet">
+          <div class="card-body">
+            <h3>Tennis Bracelet</h3>
+            <p class="specs">Gold plated with cubic zirconia stones, 7-inch length with extender</p>
+            <span class="sku">SKU: BRC-001</span>
+            <span class="price">$90</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="BRC-001" data-name="Tennis Bracelet" data-price="90" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Bracelet 8 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="100" data-category="Bracelets">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bangle Set">
+          <div class="card-body">
+            <h3>Bangle Set</h3>
+            <p class="specs">Set of 5 mixed metal bangles, adjustable sizes, stackable design</p>
+            <span class="sku">SKU: BRC-002</span>
+            <span class="price">$70</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="BRC-002" data-name="Bangle Set" data-price="70" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Earrings -->
+  <section>
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Earrings Collection</h2>
+      <div class="grid grid-3" id="earrings-grid">
+        <!-- Earring 1 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Earrings">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hoop Earrings">
+          <div class="card-body">
+            <h3>Gold Hoop Earrings</h3>
+            <p class="specs">Gold plated hoops, 2-inch diameter, secure clasp closure</p>
+            <span class="sku">SKU: ERG-001</span>
+            <span class="price">$60</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="ERG-001" data-name="Gold Hoop Earrings" data-price="60" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Earring 2 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="100" data-category="Earrings">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Stud Earrings">
+          <div class="card-body">
+            <h3>Crystal Stud Earrings</h3>
+            <p class="specs">Rhodium plated with clear cubic zirconia, push-back closure</p>
+            <span class="sku">SKU: ERG-002</span>
+            <span class="price">$50</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="ERG-002" data-name="Crystal Stud Earrings" data-price="50" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Earring 3 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="200" data-category="Earrings">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Drop Earrings">
+          <div class="card-body">
+            <h3>Pearl Drop Earrings</h3>
+            <p class="specs">Gold plated with artificial pearls, 1.5-inch drop, French hooks</p>
+            <span class="sku">SKU: ERG-003</span>
+            <span class="price">$75</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="ERG-003" data-name="Pearl Drop Earrings" data-price="75" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Earring 4 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="300" data-category="Earrings">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Statement Earrings">
+          <div class="card-body">
+            <h3>Geometric Statement Earrings</h3>
+            <p class="specs">Large geometric design with crystal accents, leverback closure</p>
+            <span class="sku">SKU: ERG-004</span>
+            <span class="price">$85</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="ERG-004" data-name="Geometric Statement Earrings" data-price="85" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Earring 5 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Earrings">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Huggie Earrings">
+          <div class="card-body">
+            <h3>Diamond-cut Huggies</h3>
+            <p class="specs">Small huggie hoops with diamond-cut pattern, secure clasp</p>
+            <span class="sku">SKU: ERG-005</span>
+            <span class="price">$55</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="ERG-005" data-name="Diamond-cut Huggies" data-price="55" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Earring 6 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="100" data-category="Earrings">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tassel Earrings">
+          <div class="card-body">
+            <h3>Thread Tassel Earrings</h3>
+            <p class="specs">Colorful thread tassels with gold plated tops, lightweight design</p>
+            <span class="sku">SKU: ERG-006</span>
+            <span class="price">$45</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="ERG-006" data-name="Thread Tassel Earrings" data-price="45" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Earring 7 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Earrings">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hoop Earrings">
+          <div class="card-body">
+            <h3>Gold Hoop Earrings</h3>
+            <p class="specs">Gold plated hoops, 2-inch diameter, secure clasp closure</p>
+            <span class="sku">SKU: ERG-001</span>
+            <span class="price">$60</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="ERG-001" data-name="Gold Hoop Earrings" data-price="60" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Earring 8 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="100" data-category="Earrings">
+          <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Stud Earrings">
+          <div class="card-body">
+            <h3>Crystal Stud Earrings</h3>
+            <p class="specs">Rhodium plated with clear cubic zirconia, push-back closure</p>
+            <span class="sku">SKU: ERG-002</span>
+            <span class="price">$50</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="ERG-002" data-name="Crystal Stud Earrings" data-price="50" data-image="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rings -->
+  <section>
+    <div class="container">
+      <h2 class="section-title" data-aos="fade-up">Rings Collection</h2>
+      <div class="grid grid-3" id="rings-grid">
+        <!-- Ring 1 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Rings">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cocktail Ring">
+          <div class="card-body">
+            <h3>Statement Cocktail Ring</h3>
+            <p class="specs">Oversize design with large crystal center stone, adjustable band</p>
+            <span class="sku">SKU: RNG-001</span>
+            <span class="price">$65</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="RNG-001" data-name="Statement Cocktail Ring" data-price="65" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Ring 2 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="100" data-category="Rings">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Stackable Rings">
+          <div class="card-body">
+            <h3>Stackable Ring Set</h3>
+            <p class="specs">Set of 5 thin bands with varied designs, mix and match</p>
+            <span class="sku">SKU: RNG-002</span>
+            <span class="price">$80</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="RNG-002" data-name="Stackable Ring Set" data-price="80" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Ring 3 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="200" data-category="Rings">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Midfinger Ring">
+          <div class="card-body">
+            <h3>Geometric Midfinger Ring</h3>
+            <p class="specs">Wide band with geometric cut-outs, adjustable sizing</p>
+            <span class="sku">SKU: RNG-003</span>
+            <span class="price">$55</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="RNG-003" data-name="Geometric Midfinger Ring" data-price="55" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Ring 4 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="300" data-category="Rings">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pearl Ring">
+          <div class="card-body">
+            <h3>Pearl Accent Ring</h3>
+            <p class="specs">Delicate band with small pearl accent, adjustable size</p>
+            <span class="sku">SKU: RNG-004</span>
+            <span class="price">$45</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="RNG-004" data-name="Pearl Accent Ring" data-price="45" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Ring 5 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Rings">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Knuckle Ring">
+          <div class="card-body">
+            <h3>Knuckle Ring Set</h3>
+            <p class="specs">Set of 3 small rings designed to be worn above the main joint</p>
+            <span class="sku">SKU: RNG-005</span>
+            <span class="price">$50</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="RNG-005" data-name="Knuckle Ring Set" data-price="50" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Ring 6 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="100" data-category="Rings">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Signet Ring">
+          <div class="card-body">
+            <h3>Modern Signet Ring</h3>
+            <p class="specs">Minimalist signet design with engraved pattern, adjustable</p>
+            <span class="sku">SKU: RNG-006</span>
+            <span class="price">$60</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="RNG-006" data-name="Modern Signet Ring" data-price="60" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ring 1 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="0" data-category="Rings">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Cocktail Ring">
+          <div class="card-body">
+            <h3>Statement Cocktail Ring</h3>
+            <p class="specs">Oversize design with large crystal center stone, adjustable band</p>
+            <span class="sku">SKU: RNG-001</span>
+            <span class="price">$65</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="RNG-001" data-name="Statement Cocktail Ring" data-price="65" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Ring 2 -->
+        <div class="card" data-aos="fade-up" data-aos-delay="100" data-category="Rings">
+          <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Stackable Rings">
+          <div class="card-body">
+            <h3>Stackable Ring Set</h3>
+            <p class="specs">Set of 5 thin bands with varied designs, mix and match</p>
+            <span class="sku">SKU: RNG-002</span>
+            <span class="price">$80</span>
+            <div class="card-actions">
+              <button class="btn-cart" data-id="RNG-002" data-name="Stackable Ring Set" data-price="80" data-image="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80">Add to Cart</button>
+              <button class="btn-buy">Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="row footer-content">
+        <div class="col-lg-4 col-md-6 mb-5">
+          <div class="footer-brand">
+            <h2>Lévanto</h2>
+            <p>Creating timeless artificial jewellery and accessories that celebrate elegance and individuality.</p>
+            <div class="social-icons">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-pinterest-p"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-5">
+          <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="home.html">Home</a></li>
+              <li><a href="timepieces.html">Timepieces</a></li>
+              <li><a href="jewellery.html">Jewellery</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-5">
+          <div class="footer-services">
+            <h3>Customer Care</h3>
+            <ul>
+              <li><a href="#">Shipping Policy</a></li>
+              <li><a href="#">Return Policy</a></li>
+              <li><a href="#">Jewellery Care</a></li>
+              <li><a href="#">FAQs</a></li>
+              <li><a href="#">Size Guide</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-5">
+          <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Avenue, Milano, Italy</p>
+            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+            <p><i class="fas fa-envelope"></i> info@levanto.com</p>
+            <p><i class="fas fa-clock"></i> Mon-Fri: 9AM-6PM</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 Lévanto. All Rights Reserved. | Artificial Luxury Collection</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- AOS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 1000,
+      once: true,
+      offset: 100
+    });
+
+    // Load products from localStorage
+    let allProducts = JSON.parse(localStorage.getItem('levantoProducts')) || [];
+
+    // Load jewellery products
+    function loadJewelleryProducts() {
+      const necklacesProducts = allProducts.filter(p => p.category === 'Jewellery' && p.sku.includes('NKL-'));
+      const braceletsProducts = allProducts.filter(p => p.category === 'Jewellery' && p.sku.includes('BRC-'));
+      const earringsProducts = allProducts.filter(p => p.category === 'Jewellery' && p.sku.includes('ERG-'));
+      const ringsProducts = allProducts.filter(p => p.category === 'Jewellery' && p.sku.includes('RNG-'));
+
+      // Generate necklaces products
+      const necklacesGrid = document.getElementById('necklaces-grid');
+      if (necklacesGrid) {
+        necklacesGrid.innerHTML = '';
+        necklacesProducts.forEach((product, index) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.setAttribute('data-aos', 'fade-up');
+          card.setAttribute('data-aos-delay', (index * 100).toString());
+          card.setAttribute('data-category', 'Necklaces');
+          card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <div class="card-body">
+              <h3>${product.name}</h3>
+              <p class="specs">${product.specs}</p>
+              <span class="sku">SKU: ${product.sku}</span>
+              <span class="price">$${product.price.toLocaleString()}</span>
+              <div class="card-actions">
+                <button class="btn-cart" data-id="${product.sku}" data-name="${product.name}" data-price="${product.price}" data-image="${product.image}">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+              </div>
+            </div>
+          `;
+          necklacesGrid.appendChild(card);
+        });
+      }
+
+      // Generate bracelets products
+      const braceletsGrid = document.getElementById('bracelets-grid');
+      if (braceletsGrid) {
+        braceletsGrid.innerHTML = '';
+        braceletsProducts.forEach((product, index) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.setAttribute('data-aos', 'fade-up');
+          card.setAttribute('data-aos-delay', (index * 100).toString());
+          card.setAttribute('data-category', 'Bracelets');
+          card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <div class="card-body">
+              <h3>${product.name}</h3>
+              <p class="specs">${product.specs}</p>
+              <span class="sku">SKU: ${product.sku}</span>
+              <span class="price">$${product.price.toLocaleString()}</span>
+              <div class="card-actions">
+                <button class="btn-cart" data-id="${product.sku}" data-name="${product.name}" data-price="${product.price}" data-image="${product.image}">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+              </div>
+            </div>
+          `;
+          braceletsGrid.appendChild(card);
+        });
+      }
+
+      // Generate earrings products
+      const earringsGrid = document.getElementById('earrings-grid');
+      if (earringsGrid) {
+        earringsGrid.innerHTML = '';
+        earringsProducts.forEach((product, index) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.setAttribute('data-aos', 'fade-up');
+          card.setAttribute('data-aos-delay', (index * 100).toString());
+          card.setAttribute('data-category', 'Earrings');
+          card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <div class="card-body">
+              <h3>${product.name}</h3>
+              <p class="specs">${product.specs}</p>
+              <span class="sku">SKU: ${product.sku}</span>
+              <span class="price">$${product.price.toLocaleString()}</span>
+              <div class="card-actions">
+                <button class="btn-cart" data-id="${product.sku}" data-name="${product.name}" data-price="${product.price}" data-image="${product.image}">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+              </div>
+            </div>
+          `;
+          earringsGrid.appendChild(card);
+        });
+      }
+
+      // Generate rings products
+      const ringsGrid = document.getElementById('rings-grid');
+      if (ringsGrid) {
+        ringsGrid.innerHTML = '';
+        ringsProducts.forEach((product, index) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.setAttribute('data-aos', 'fade-up');
+          card.setAttribute('data-aos-delay', (index * 100).toString());
+          card.setAttribute('data-category', 'Rings');
+          card.innerHTML = `
+            <img src="${product.image}" alt="${product.name}">
+            <div class="card-body">
+              <h3>${product.name}</h3>
+              <p class="specs">${product.specs}</p>
+              <span class="sku">SKU: ${product.sku}</span>
+              <span class="price">$${product.price.toLocaleString()}</span>
+              <div class="card-actions">
+                <button class="btn-cart" data-id="${product.sku}" data-name="${product.name}" data-price="${product.price}" data-image="${product.image}">Add to Cart</button>
+                <button class="btn-buy">Buy Now</button>
+              </div>
+            </div>
+          `;
+          ringsGrid.appendChild(card);
+        });
+      }
+    }
+
+    // Initialize cart from localStorage or create empty cart
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    updateCartCount();
+
+    // Load products when page loads
+    loadJewelleryProducts();
+
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navMenu = document.querySelector('nav ul');
+    
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      menuToggle.classList.toggle('active');
+    });
+    
+    // Close menu when clicking on a link
+    const navLinks = document.querySelectorAll('nav ul li a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        menuToggle.classList.remove('active');
+      });
+    });
+
+    // Filter functionality
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const productCards = document.querySelectorAll('.card');
+
+    filterTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active class from all tabs
+        filterTabs.forEach(t => t.classList.remove('active'));
+        // Add active class to clicked tab
+        tab.classList.add('active');
+        
+        const filterValue = tab.getAttribute('data-filter');
+        
+        // Filter products
+        productCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          
+          if (filterValue === 'all' || category === filterValue) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Add to Cart functionality
+    const addToCartButtons = document.querySelectorAll('.btn-cart');
+    addToCartButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const productId = this.getAttribute('data-id');
+        const productName = this.getAttribute('data-name');
+        const productPrice = parseFloat(this.getAttribute('data-price'));
+        const productImage = this.getAttribute('data-image');
+        
+        // Check if product already exists in cart
+        const existingItem = cart.find(item => item.id === productId);
+        
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({
+            id: productId,
+            name: productName,
+            price: productPrice,
+            image: productImage,
+            quantity: 1
+          });
+        }
+        
+        // Save cart to localStorage
+        localStorage.setItem('cart', JSON.stringify(cart));
+        
+        // Update cart count
+        updateCartCount();
+        
+        // Show notification
+        showCartNotification(productName, productImage);
+      });
+    });
+
+    // Update cart count in navbar
+    function updateCartCount() {
+      const cartCount = document.querySelector('.cart-count');
+      let totalItems = 0;
+      
+      cart.forEach(item => {
+        totalItems += item.quantity;
+      });
+      
+      cartCount.textContent = totalItems;
+    }
+
+    // Show cart notification
+    function showCartNotification(productName, productImage) {
+      const notification = document.getElementById('cartNotification');
+      const notificationImage = document.getElementById('notificationImage');
+      const notificationTitle = document.getElementById('notificationTitle');
+      const notificationMessage = document.getElementById('notificationMessage');
+      
+      notificationImage.src = productImage;
+      notificationTitle.textContent = productName;
+      notificationMessage.textContent = 'Added to your cart';
+      
+      notification.classList.add('show');
+      
+      // Hide notification after 3 seconds
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+
+    // Buy Now functionality
+    const buyNowButtons = document.querySelectorAll('.btn-buy');
+    buyNowButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const productId = this.parentElement.querySelector('.btn-cart').getAttribute('data-id');
+        const productName = this.parentElement.querySelector('.btn-cart').getAttribute('data-name');
+        const productPrice = parseFloat(this.parentElement.querySelector('.btn-cart').getAttribute('data-price'));
+        const productImage = this.parentElement.querySelector('.btn-cart').getAttribute('data-image');
+        
+        // Clear cart and add only this product
+        cart = [{
+          id: productId,
+          name: productName,
+          price: productPrice,
+          image: productImage,
+          quantity: 1
+        }];
+        
+        // Save cart to localStorage
+        localStorage.setItem('cart', JSON.stringify(cart));
+        
+        // Redirect to cart page
+        window.location.href = 'cart.html';
+      });
+    });
+
+    // Login button functionality
+    const loginBtn = document.getElementById("loginBtn");
+    let loggedIn = false;
+    loginBtn.addEventListener("click", () => {
+      if (!loggedIn) {
+        const confirmed = confirm("Would you like to login to your Lévanto account?");
+        if (confirmed) {
+          loginBtn.textContent = "Logout";
+          loggedIn = true;
+          alert("Welcome back to Lévanto Jewellery. You're now logged in.");
+        }
+      } else {
+        const confirmed = confirm("Are you sure you want to logout?");
+        if (confirmed) {
+          loginBtn.textContent = "Login";
+          loggedIn = false;
+          alert("You have been successfully logged out.");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
